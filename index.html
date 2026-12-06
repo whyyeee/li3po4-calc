@@ -3,327 +3,388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>磷酸锂酸解与碳酸锂反沉配液工作台</title>
+  <title>Li₃PO₄ 工艺配液精密工作台</title>
   <style>
     :root {
-      --bg: #f1f5f9;
+      --bg: #f4f5f7;
+      --bg-grid: rgba(15, 23, 42, 0.035);
       --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --primary-soft: #eff6ff;
-      --primary-border: #bfdbfe;
-      --accent: #0284c7;
-      --success: #059669;
-      --success-soft: #ecfdf5;
-      --success-border: #a7f3d0;
-      --warning: #d97706;
-      --warning-soft: #fffbeb;
-      --warning-border: #fde68a;
-      --hero-bg: linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #172554 100%);
-      --hero-card: rgba(255, 255, 255, 0.08);
-      --hero-border: rgba(255, 255, 255, 0.14);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08);
-      --radius: 14px;
+      --surface-elevated: #ffffff;
+      --surface-subtle: #f8fafc;
+      --surface-inset: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --text: #0b0f19;
+      --text-2: #475569;
+      --text-3: #64748b;
+      --ink-btn: #0f172a;
+      --ink-btn-text: #ffffff;
+      --accent: #0f766e;
+      --accent-bright: #0d9488;
+      --accent-soft: rgba(13, 148, 136, 0.10);
+      --accent-border: rgba(13, 148, 136, 0.28);
+      --ok: #059669;
+      --ok-soft: rgba(5, 150, 105, 0.10);
+      --warn: #b45309;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --glass-hero: linear-gradient(145deg, #0d1321 0%, #131c2e 55%, #0f292a 100%);
+      --hero-border: rgba(255, 255, 255, 0.11);
+      --hero-panel: rgba(255, 255, 255, 0.055);
+      --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+      --shadow-hero: 0 18px 40px -16px rgba(15, 23, 42, 0.45);
+      --radius: 16px;
       --radius-sm: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     html.dark {
-      --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #1e293b;
-      --border: #1f2937;
-      --border-strong: #334155;
-      --text: #f8fafc;
-      --text-secondary: #cbd5e1;
-      --text-muted: #94a3b8;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: rgba(59, 130, 246, 0.14);
-      --primary-border: rgba(59, 130, 246, 0.35);
-      --accent: #38bdf8;
-      --success: #34d399;
-      --success-soft: rgba(16, 185, 129, 0.14);
-      --success-border: rgba(16, 185, 129, 0.35);
-      --warning: #fbbf24;
-      --warning-soft: rgba(245, 158, 11, 0.14);
-      --warning-border: rgba(245, 158, 11, 0.35);
-      --hero-bg: linear-gradient(135deg, #020617 0%, #0f172a 55%, #1e1b4b 100%);
-      --hero-card: rgba(255, 255, 255, 0.06);
-      --hero-border: rgba(255, 255, 255, 0.12);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
+      --bg: #07090e;
+      --bg-grid: rgba(255, 255, 255, 0.03);
+      --surface: #10141d;
+      --surface-elevated: #151b26;
+      --surface-subtle: #141923;
+      --surface-inset: #0b0e15;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #f3f6fc;
+      --text-2: #b8c2d1;
+      --text-3: #7f8ca0;
+      --ink-btn: #f8fafc;
+      --ink-btn-text: #090d16;
+      --accent: #2dd4bf;
+      --accent-bright: #14b8a6;
+      --accent-soft: rgba(45, 212, 191, 0.12);
+      --accent-border: rgba(45, 212, 191, 0.32);
+      --ok: #34d399;
+      --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(251, 191, 36, 0.13);
+      --glass-hero: linear-gradient(145deg, #0b101b 0%, #101827 55%, #0c2225 100%);
+      --hero-border: rgba(255, 255, 255, 0.10);
+      --hero-panel: rgba(255, 255, 255, 0.045);
+      --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35), 0 12px 28px -12px rgba(0, 0, 0, 0.55);
+      --shadow-hero: 0 20px 44px -14px rgba(0, 0, 0, 0.7);
     }
 
     * { box-sizing: border-box; }
     html { overscroll-behavior: contain; }
     body {
       margin: 0;
-      padding: 0 0 84px 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      background: var(--bg);
+      padding: 0 0 90px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+      background-size: 28px 28px;
       color: var(--text);
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
-      transition: background-color 0.2s ease, color 0.2s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
-    @media (min-width: 960px) {
-      body { padding-bottom: 32px; }
-    }
+    @media (min-width: 980px) { body { padding-bottom: 40px; } }
 
-    .app { max-width: 1180px; margin: 0 auto; padding: 14px 14px 0; }
-    @media (min-width: 640px) { .app { padding: 20px 24px 0; } }
+    .shell { max-width: 1220px; margin: 0 auto; padding: 14px 14px 0; }
+    @media (min-width: 640px) { .shell { padding: 22px 26px 0; } }
 
-    /* Top Bar */
-    .topbar {
+    /* Top Navigation Bar */
+    .nav {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 12px; margin-bottom: 16px;
+      gap: 12px; padding: 10px 14px; margin-bottom: 16px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-card);
     }
-    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
-    .brand-icon {
-      width: 40px; height: 40px; border-radius: 11px; flex-shrink: 0;
-      background: linear-gradient(135deg, #1d4ed8, #0284c7);
-      display: flex; align-items: center; justify-content: center; color: #fff;
-      box-shadow: 0 4px 12px rgba(29, 78, 216, 0.28);
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
+      background: var(--ink-btn); color: var(--ink-btn-text);
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
     }
-    .brand-title { font-size: 17px; font-weight: 700; margin: 0; letter-spacing: -0.01em; color: var(--text); }
-    @media (min-width: 640px) { .brand-title { font-size: 19px; } }
-    .brand-sub { font-size: 12px; color: var(--text-muted); margin: 1px 0 0; }
+    .brand-mark::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 20%, rgba(45, 212, 191, 0.35), transparent 60%);
+    }
+    .brand-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--accent); margin: 0;
+    }
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; margin: 0; color: var(--text); }
+    @media (min-width: 640px) { .brand-title { font-size: 17px; } }
 
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .seg {
-      display: inline-flex; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 10px; padding: 3px; box-shadow: var(--shadow-sm);
+      display: inline-flex; background: var(--surface-inset); border: 1px solid var(--border);
+      border-radius: 10px; padding: 3px;
     }
     .seg button {
-      border: none; background: transparent; color: var(--text-secondary);
-      padding: 6px 12px; min-height: 36px; border-radius: 7px; font-size: 12px;
-      font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+      border: none; background: transparent; color: var(--text-3);
+      min-height: 36px; padding: 0 11px; border-radius: 7px; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
     }
-    .seg button.active { background: var(--primary); color: #fff; box-shadow: 0 1px 3px rgba(29, 78, 216, 0.3); }
-
+    .seg button.active {
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
       min-height: 42px; padding: 0 13px; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: var(--shadow-sm);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
+      font-size: 12px; font-weight: 600; cursor: pointer;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
     }
-    .btn:hover { background: var(--surface-2); border-color: var(--border-strong); }
-    .btn-primary {
-      background: var(--primary); border-color: var(--primary); color: #fff;
-    }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn:hover { background: var(--surface-subtle); }
+    .btn:active { transform: scale(0.98); }
     .btn-icon { width: 42px; padding: 0; }
-
-    /* Process Flow Stepper */
-    .flow-strip {
-      display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 16px;
+    .btn-ink {
+      background: var(--ink-btn); border-color: var(--ink-btn); color: var(--ink-btn-text);
     }
-    @media (min-width: 720px) { .flow-strip { grid-template-columns: repeat(3, 1fr); gap: 12px; } }
-    .flow-step {
-      display: flex; align-items: center; gap: 10px;
+    .btn-ink:hover { opacity: 0.92; background: var(--ink-btn); }
+
+    /* Preset Strip */
+    .preset-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+    .preset-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .micro-label {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--text-3);
+      text-transform: uppercase; margin-right: 4px;
+    }
+    .pill {
+      min-height: 36px; padding: 0 13px; border-radius: 999px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text-2);
+      font-size: 12px; font-weight: 600; cursor: pointer; transition: all 0.15s ease;
+    }
+    .pill:hover { border-color: var(--accent-bright); color: var(--text); }
+    .pill.active {
+      background: var(--ink-btn); border-color: var(--ink-btn); color: var(--ink-btn-text);
+    }
+
+    /* Live Pipeline Flow Banner */
+    .pipeline {
+      display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px;
+    }
+    @media (min-width: 760px) { .pipeline { grid-template-columns: 1fr auto 1fr auto 1fr; gap: 8px; align-items: center; } }
+    .pipe-arrow { display: none; color: var(--text-3); }
+    @media (min-width: 760px) { .pipe-arrow { display: flex; align-items: center; justify-content: center; } }
+    .pipe-node {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px; box-shadow: var(--shadow-sm);
+      border-radius: 13px; padding: 11px 14px; box-shadow: var(--shadow-card);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .flow-num {
-      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-      background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums;
+    .pipe-left { min-width: 0; }
+    .pipe-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .pipe-name { font-size: 13px; font-weight: 700; color: var(--text); margin-top: 1px; }
+    .pipe-val { font-family: var(--mono); font-size: 12px; font-weight: 600; color: var(--text-2); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pipe-badge {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      padding: 3px 8px; border-radius: 7px; background: var(--surface-inset); color: var(--text-2);
+      border: 1px solid var(--border); flex-shrink: 0;
     }
-    .flow-title { font-size: 12px; font-weight: 700; color: var(--text); }
-    .flow-desc { font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 
-    /* Presets Bar */
-    .preset-bar {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px;
-    }
-    .preset-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 2px; }
-    .chip {
-      border: 1px solid var(--border); background: var(--surface); color: var(--text-secondary);
-      border-radius: 999px; padding: 6px 13px; min-height: 36px; font-size: 12px; font-weight: 600;
-      cursor: pointer; transition: all 0.15s ease;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-
-    /* Main Grid */
-    .grid-main { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
-    @media (min-width: 960px) { .grid-main { grid-template-columns: 5fr 7fr; gap: 18px; } }
-    .stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+    /* Main 2-Column Layout */
+    .main-grid { display: grid; grid-template-columns: 1fr; gap: 16px; align-items: start; }
+    @media (min-width: 980px) { .main-grid { grid-template-columns: 5fr 7fr; gap: 18px; } }
+    .col-stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
     /* Cards */
     .card {
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-sm);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow-card);
     }
     .card-hd {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
     }
-    .card-title-wrap { display: flex; align-items: center; gap: 8px; }
-    .card-icon {
-      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
-      background: var(--primary-soft); color: var(--primary);
-      display: flex; align-items: center; justify-content: center;
+    .card-hd-l { display: flex; align-items: center; gap: 8px; }
+    .card-num {
+      font-family: var(--mono); font-size: 11px; font-weight: 700;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-border);
+      padding: 2px 7px; border-radius: 6px;
     }
-    .card-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); }
-    .card-tag {
-      font-size: 11px; font-weight: 600; color: var(--text-muted);
-      background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 999px; padding: 2px 9px; white-space: nowrap;
-    }
+    .card-title { margin: 0; font-size: 14px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+    .card-meta { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
 
-    /* Form Controls */
-    .f-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .f-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    /* Inputs */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
     .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
-    .field-label { font-size: 12px; font-weight: 500; color: var(--text-secondary); }
-    .input-wrap { position: relative; display: flex; align-items: center; }
+    .lbl-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .lbl { font-size: 12px; font-weight: 500; color: var(--text-2); }
+    .lbl-val { font-family: var(--mono); font-size: 12px; font-weight: 700; color: var(--accent); }
+    .inp-wrap { position: relative; display: flex; align-items: center; }
     input[type="number"], select {
       width: 100%; min-height: 42px; padding: 8px 10px;
       border: 1px solid var(--border-strong); border-radius: var(--radius-sm);
-      background: var(--surface-2); color: var(--text);
-      font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums;
+      background: var(--surface-inset); color: var(--text);
+      font-family: var(--mono); font-size: 14px; font-weight: 600;
+      font-variant-numeric: tabular-nums;
       transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
     }
-    .has-suffix input[type="number"] { padding-right: 36px; }
-    .suffix {
-      position: absolute; right: 10px; font-size: 12px; font-weight: 600;
-      color: var(--text-muted); pointer-events: none;
+    select { font-family: inherit; font-size: 13px; }
+    .has-suf input[type="number"] { padding-right: 38px; }
+    .suf {
+      position: absolute; right: 10px; font-family: var(--mono); font-size: 11px; font-weight: 600;
+      color: var(--text-3); pointer-events: none;
     }
     input[type="number"]:focus, select:focus {
-      outline: none; border-color: var(--primary);
-      background: var(--surface); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16);
+      outline: none; border-color: var(--accent-bright); background: var(--surface);
+      box-shadow: 0 0 0 3px var(--accent-soft);
     }
-    .mode-pills {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
-      background: var(--surface-2); padding: 4px; border-radius: 10px; border: 1px solid var(--border);
+
+    input[type="range"] {
+      width: 100%; height: 6px; margin: 6px 0 2px; border-radius: 999px;
+      accent-color: var(--accent-bright); cursor: pointer;
     }
-    .mode-pills button {
-      border: none; background: transparent; color: var(--text-secondary);
+
+    .seg-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 3px; border-radius: 10px; background: var(--surface-inset); border: 1px solid var(--border);
+    }
+    .seg-3 button {
+      border: none; background: transparent; color: var(--text-3);
       min-height: 34px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer;
-      transition: all 0.15s ease; padding: 0 4px;
+      transition: all 0.15s ease;
     }
-    .mode-pills button.active {
-      background: var(--surface); color: var(--primary); box-shadow: var(--shadow-sm);
+    .seg-3 button.active {
+      background: var(--surface); color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.1);
     }
-    .assay-strip {
-      display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
-      margin-top: 8px; padding: 8px 11px; border-radius: 9px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums;
-    }
-    .assay-strip b { color: var(--text); }
 
-    /* Hero Batch Card */
-    .hero-card {
-      background: var(--hero-bg); color: #f8fafc;
-      border-radius: 16px; padding: 18px; box-shadow: var(--shadow-md);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .assay-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px;
+      padding: 8px; border-radius: 10px; background: var(--surface-inset); border: 1px solid var(--border);
+      text-align: center; font-variant-numeric: tabular-nums;
     }
-    .hero-top {
+    .assay-item span { display: block; font-size: 10px; color: var(--text-3); }
+    .assay-item strong { font-family: var(--mono); font-size: 12px; color: var(--text); }
+
+    /* Hero Instrument Panel */
+    .hero {
+      background: var(--glass-hero); color: #f8fafc;
+      border-radius: 18px; padding: 18px; border: 1px solid var(--hero-border);
+      box-shadow: var(--shadow-hero); position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; -webkit-mask-image: radial-gradient(black, transparent);
+      top: -60px; right: -40px; width: 220px; height: 220px; pointer-events: none;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.22), transparent 70%);
+    }
+    .hero-head {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-      gap: 8px; margin-bottom: 14px;
+      gap: 8px; margin-bottom: 14px; position: relative;
     }
-    .hero-title { font-size: 14px; font-weight: 700; color: #f8fafc; margin: 0; }
-    .hero-badge {
-      display: inline-flex; align-items: center; gap: 5px;
-      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(16, 185, 129, 0.18); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
+    .hero-kicker { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #5eead4; }
+    .hero-title { margin: 2px 0 0; font-size: 16px; font-weight: 700; color: #ffffff; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.35);
     }
-    .hero-badge.warn {
-      background: rgba(245, 158, 11, 0.2); color: #fcd34d; border-color: rgba(251, 191, 36, 0.4);
+    .status-pill.warn {
+      background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(251, 191, 36, 0.4);
     }
+    .status-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+    .hero-body {
+      display: grid; grid-template-columns: 1fr; gap: 14px; align-items: center; position: relative;
     }
-    @media (min-width: 640px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-box {
-      background: var(--hero-card); border: 1px solid var(--hero-border);
-      border-radius: 12px; padding: 11px 12px; font-variant-numeric: tabular-nums;
-    }
-    .kpi-box.primary-glow {
-      background: rgba(59, 130, 246, 0.18); border-color: rgba(96, 165, 250, 0.45);
-    }
-    .kpi-lbl { font-size: 11px; color: #cbd5e1; font-weight: 500; }
-    .kpi-num { font-size: 20px; font-weight: 800; color: #ffffff; margin: 3px 0 2px; letter-spacing: -0.02em; }
-    .kpi-sub { font-size: 11px; color: #94a3b8; }
+    @media (min-width: 640px) { .hero-body { grid-template-columns: 136px 1fr; gap: 16px; } }
 
-    /* Concentration Gauge */
-    .gauge-wrap {
-      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+    /* Vessel SVG Box */
+    .vessel-card {
+      background: var(--hero-panel); border: 1px solid var(--hero-border);
+      border-radius: 14px; padding: 10px; display: flex; flex-direction: column; align-items: center;
     }
-    .gauge-head {
-      display: flex; justify-content: space-between; align-items: center;
+    .vessel-caption { font-family: var(--mono); font-size: 11px; color: #cbd5e1; margin-top: 4px; font-variant-numeric: tabular-nums; }
+
+    /* 4 Readout Cells */
+    .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .readout {
+      background: var(--hero-panel); border: 1px solid var(--hero-border);
+      border-radius: 12px; padding: 11px 13px; font-variant-numeric: tabular-nums;
+    }
+    .readout.em {
+      background: rgba(20, 184, 166, 0.14); border-color: rgba(45, 212, 191, 0.36);
+    }
+    .r-lbl { font-size: 11px; color: #cbd5e1; font-weight: 500; }
+    .r-val { font-family: var(--mono); font-size: 22px; font-weight: 800; color: #ffffff; letter-spacing: -0.02em; margin: 2px 0; }
+    .r-sub { font-size: 11px; color: #94a3b8; }
+
+    /* Gauge */
+    .gauge {
+      margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255, 255, 255, 0.10);
+      position: relative;
+    }
+    .gauge-top {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
       font-size: 12px; color: #cbd5e1; margin-bottom: 8px; font-variant-numeric: tabular-nums;
     }
     .gauge-track {
-      position: relative; height: 12px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12); overflow: visible;
+      position: relative; height: 10px; border-radius: 999px; background: rgba(255, 255, 255, 0.12);
     }
-    .gauge-safe-zone {
+    .gauge-safe {
       position: absolute; top: 0; bottom: 0; border-radius: 999px;
-      background: rgba(52, 211, 153, 0.42); border: 1px solid rgba(110, 231, 183, 0.7);
+      background: rgba(52, 211, 153, 0.38); border: 1px solid rgba(110, 231, 183, 0.75);
     }
-    .gauge-spread {
-      position: absolute; top: 2px; bottom: 2px; border-radius: 999px;
-      background: rgba(96, 165, 250, 0.85);
+    .gauge-span {
+      position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: #2dd4bf;
     }
-    .gauge-dot {
-      position: absolute; top: 50%; width: 16px; height: 16px; border-radius: 50%;
-      background: #ffffff; border: 3px solid #38bdf8;
-      transform: translate(-50%, -50%); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    .gauge-pin {
+      position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%;
+      background: #ffffff; border: 3px solid #0d9488;
+      transform: translate(-50%, -50%); box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
       transition: left 0.2s ease;
     }
-    .gauge-ticks {
+    .gauge-scale {
       display: flex; justify-content: space-between; margin-top: 5px;
-      font-size: 11px; color: #94a3b8; font-variant-numeric: tabular-nums;
+      font-family: var(--mono); font-size: 10px; color: #94a3b8;
     }
 
-    /* Volume Breakdown Visual Bar */
-    .vol-bar-wrap { margin-top: 12px; }
+    /* Volume Bar + Density Grid */
     .vol-bar {
-      display: flex; height: 14px; border-radius: 999px; overflow: hidden;
-      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; height: 12px; border-radius: 999px; overflow: hidden;
+      background: var(--surface-inset); border: 1px solid var(--border);
     }
     .vol-seg { height: 100%; transition: width 0.2s ease; }
     .vol-legend {
-      display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px;
-      font-size: 12px; color: var(--text-secondary); font-variant-numeric: tabular-nums;
+      display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 9px;
+      font-size: 12px; color: var(--text-2); font-variant-numeric: tabular-nums;
     }
-    .legend-item { display: inline-flex; align-items: center; gap: 5px; }
-    .dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 8px; height: 8px; border-radius: 3px; }
 
-    /* Density Cards */
-    .density-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-    .d-card {
-      background: var(--surface-2); border: 1px solid var(--border);
+    .d-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .d-box {
+      background: var(--surface-inset); border: 1px solid var(--border);
       border-radius: 10px; padding: 9px 10px; font-variant-numeric: tabular-nums;
     }
-    .d-card.warn { background: var(--warning-soft); border-color: var(--warning-border); }
-    .d-lbl { font-size: 11px; color: var(--text-muted); }
-    .d-val { font-size: 15px; font-weight: 700; color: var(--success); margin: 2px 0; }
-    .d-card.warn .d-val { color: var(--warning); }
-    .d-vol { font-size: 11px; color: var(--text-muted); }
+    .d-box.warn { background: var(--warn-soft); border-color: rgba(217, 119, 6, 0.35); }
+    .d-lbl { font-size: 11px; color: var(--text-3); }
+    .d-val { font-family: var(--mono); font-size: 15px; font-weight: 700; color: var(--ok); margin: 2px 0; }
+    .d-box.warn .d-val { color: var(--warn); }
+    .d-sub { font-family: var(--mono); font-size: 11px; color: var(--text-3); }
 
     /* Tables */
-    .tbl-wrap { overflow-x: auto; }
+    .tbl-wrap { overflow-x: auto; margin-top: 10px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { color: var(--text-muted); font-weight: 600; font-size: 11px; }
+    th, td { padding: 9px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 11px; font-weight: 600; color: var(--text-3); }
     tr:last-child td { border-bottom: none; }
-    td.num, th.num { text-align: right; font-weight: 700; color: var(--text); white-space: nowrap; }
-    td.note { color: var(--text-muted); }
+    td.num, th.num { text-align: right; font-family: var(--mono); font-weight: 700; color: var(--text); white-space: nowrap; }
+    td.note { color: var(--text-3); }
+
+    /* Saved Comparisons */
+    .snap-list { display: flex; flex-direction: column; gap: 8px; }
+    .snap-row {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 9px 11px; border-radius: 10px; background: var(--surface-inset); border: 1px solid var(--border);
+      font-size: 12px; font-variant-numeric: tabular-nums;
+    }
+    .snap-meta { font-family: var(--mono); font-weight: 600; color: var(--text); }
+    .snap-sub { font-size: 11px; color: var(--text-3); }
 
     /* Accordion */
     .acc-btn {
@@ -333,312 +394,382 @@
     }
     .acc-body {
       margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border);
-      font-size: 12px; color: var(--text-secondary); line-height: 1.7; font-variant-numeric: tabular-nums;
+      font-size: 12px; color: var(--text-2); line-height: 1.75; font-variant-numeric: tabular-nums;
     }
     .acc-body p { margin: 0 0 8px; }
-    .acc-body p:last-child { margin-bottom: 0; }
-    .formula-pill {
-      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 11px; background: var(--surface-2); border: 1px solid var(--border);
-      border-radius: 6px; padding: 2px 6px; color: var(--text);
+    .code-chip {
+      font-family: var(--mono); font-size: 11px; padding: 2px 6px; border-radius: 5px;
+      background: var(--surface-inset); border: 1px solid var(--border); color: var(--text);
     }
 
-    /* Sticky Mobile Bottom Bar */
-    .mobile-dock {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 86px; transform: translateX(-50%) translateY(12px);
+      background: var(--ink-btn); color: var(--ink-btn-text);
+      padding: 8px 16px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25); opacity: 0; pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease; z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    @media (min-width: 980px) { .toast { bottom: 24px; } }
+
+    /* Mobile Dock */
+    .dock {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
       background: var(--surface); border-top: 1px solid var(--border-strong);
       padding: 8px 14px calc(8px + env(safe-area-inset-bottom));
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.1);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, 0.12);
     }
-    @media (min-width: 960px) { .mobile-dock { display: none; } }
-    .dock-summary { font-size: 11px; color: var(--text-secondary); font-variant-numeric: tabular-nums; line-height: 1.35; }
-    .dock-summary b { color: var(--primary); font-size: 12px; }
+    @media (min-width: 980px) { .dock { display: none; } }
+    .dock-text { font-family: var(--mono); font-size: 11px; color: var(--text-2); line-height: 1.35; font-variant-numeric: tabular-nums; }
+    .dock-text b { color: var(--accent); font-size: 12px; }
 
     .hidden { display: none !important; }
+
+    @media print {
+      body { background: #fff !important; color: #000 !important; padding: 0; }
+      .nav-actions, .preset-row, .dock, .toast, #snapControls { display: none !important; }
+      .hero { background: #fff !important; color: #000 !important; border: 1px solid #000; box-shadow: none; }
+      .hero * { color: #000 !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+    }
   </style>
 </head>
 <body>
-  <div class="app">
+  <div class="shell">
     <!-- Top Header -->
-    <header class="topbar">
+    <header class="nav">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <path d="M9 3h6"/><path d="M10 3v6l-5 8.5A2 2 0 0 0 6.7 20.5h10.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 14h9"/>
           </svg>
         </div>
         <div>
+          <p class="brand-eyebrow">LFP PRECURSOR PROCESS WORKBENCH</p>
           <h1 class="brand-title">磷酸锂酸解 &amp; 碳酸锂反沉配液工作台</h1>
-          <p class="brand-sub">酸解液 85–90 g/L 精确配制 · 一步加水 / 定容校验 · 碳酸锂反沉打浆同步联动</p>
         </div>
       </div>
 
-      <div class="actions">
+      <div class="nav-actions">
         <div class="seg" role="group" aria-label="计量单位">
           <button id="unitG" type="button" class="active">g / mL</button>
           <button id="unitKg" type="button">kg / L</button>
         </div>
-        <button id="themeBtn" type="button" class="btn btn-icon" aria-label="切换深浅色主题" title="切换深/浅色">
-          <svg id="themeIconSun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-          <svg id="themeIconMoon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <button id="themeBtn" type="button" class="btn btn-icon" aria-label="切换深浅色" title="切换深浅色">
+          <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="hidden" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button id="resetBtn" type="button" class="btn">重置默认</button>
-        <button id="copyBtn" type="button" class="btn btn-primary">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-          <span id="copyBtnText">复制配料单</span>
+        <button id="printBtn" type="button" class="btn btn-icon" aria-label="打印配料单" title="打印 / 存为 PDF">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+        </button>
+        <button id="resetBtn" type="button" class="btn">重置</button>
+        <button id="copyBtn" type="button" class="btn btn-ink">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <span>复制配料单</span>
         </button>
       </div>
     </header>
 
-    <!-- 3-Stage Process Strip -->
-    <div class="flow-strip" aria-label="工艺流程概览">
-      <div class="flow-step">
-        <div class="flow-num">01</div>
-        <div>
-          <div class="flow-title">湿品磷酸锂原料</div>
-          <div id="flowStep1" class="flow-desc">—</div>
-        </div>
+    <!-- Presets -->
+    <div class="preset-row">
+      <div class="preset-group" role="group" aria-label="投料规模预设">
+        <span class="micro-label">投料规模</span>
+        <button type="button" class="pill" data-preset="50g">50 g 小试</button>
+        <button type="button" class="pill active" data-preset="100g">100 g 小试</button>
+        <button type="button" class="pill" data-preset="500g">500 g 扩试</button>
+        <button type="button" class="pill" data-preset="800kg">800 kg 中试</button>
       </div>
-      <div class="flow-step">
-        <div class="flow-num">02</div>
-        <div>
-          <div class="flow-title">磷酸酸解 (LiH₂PO₄ 溶液)</div>
-          <div id="flowStep2" class="flow-desc">—</div>
-        </div>
-      </div>
-      <div class="flow-step">
-        <div class="flow-num">03</div>
-        <div>
-          <div class="flow-title">碳酸锂反沉 (终点 pH≈5.5)</div>
-          <div id="flowStep3" class="flow-desc">—</div>
-        </div>
+      <div id="snapControls" class="preset-group">
+        <button id="saveSnapBtn" type="button" class="pill">+ 暂存本组方案对比</button>
       </div>
     </div>
 
-    <!-- Quick Scale Presets -->
-    <div class="preset-bar" role="group" aria-label="常用投料规格快捷选择">
-      <span class="preset-label">快速投料：</span>
-      <button type="button" class="chip" data-preset="50g">50 g 小试</button>
-      <button type="button" class="chip active" data-preset="100g">100 g 小试</button>
-      <button type="button" class="chip" data-preset="500g">500 g 扩试</button>
-      <button type="button" class="chip" data-preset="800kg">800 kg 车间中试</button>
+    <!-- Live Process Flow Pipeline -->
+    <div class="pipeline" aria-label="实时物料流向">
+      <div class="pipe-node">
+        <div class="pipe-left">
+          <div class="pipe-kicker">STAGE 01 · 原料</div>
+          <div class="pipe-name">湿品磷酸锂</div>
+          <div id="pipe1Val" class="pipe-val">—</div>
+        </div>
+        <span id="pipe1Badge" class="pipe-badge">—</span>
+      </div>
+      <div class="pipe-arrow" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-left">
+          <div class="pipe-kicker">STAGE 02 · 酸解</div>
+          <div class="pipe-name">LiH₂PO₄ 酸解液</div>
+          <div id="pipe2Val" class="pipe-val">—</div>
+        </div>
+        <span id="pipe2Badge" class="pipe-badge">—</span>
+      </div>
+      <div class="pipe-arrow" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </div>
+      <div class="pipe-node">
+        <div class="pipe-left">
+          <div class="pipe-kicker">STAGE 03 · 反沉</div>
+          <div class="pipe-name">碳酸锂打浆反沉</div>
+          <div id="pipe3Val" class="pipe-val">—</div>
+        </div>
+        <span id="pipe3Badge" class="pipe-badge">—</span>
+      </div>
     </div>
 
-    <div class="grid-main">
-      <!-- Left Column: Inputs -->
-      <div class="stack">
-        <!-- Card 1: Feedstock -->
+    <!-- Main Workbench Grid -->
+    <div class="main-grid">
+      <!-- Left: Precision Controls -->
+      <div class="col-stack">
+        <!-- 01 Feedstock -->
         <section class="card">
           <div class="card-hd">
-            <div class="card-title-wrap">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-              </div>
-              <h2 class="card-title">1. 湿品磷酸锂原料参数</h2>
+            <div class="card-hd-l">
+              <span class="card-num">01</span>
+              <h2 class="card-title">湿品磷酸锂原料参数</h2>
             </div>
-            <span class="card-tag">三口径自动折算</span>
+            <span class="card-meta">三口径实时同步</span>
           </div>
 
-          <div class="f-grid-2">
+          <div class="g2">
             <label class="field">
-              <span class="field-label">湿品投料量</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">湿品投料量</span>
+              <div class="inp-wrap has-suf">
                 <input id="mWet" type="number" inputmode="decimal" step="any" min="0" value="100" />
-                <span class="suffix u-mass">g</span>
+                <span class="suf u-mass">g</span>
               </div>
             </label>
             <label class="field">
-              <span class="field-label">湿品含水率</span>
-              <div class="input-wrap has-suffix">
+              <div class="lbl-row">
+                <span class="lbl">含水率</span>
+                <span id="moistureRead" class="lbl-val">40%</span>
+              </div>
+              <div class="inp-wrap has-suf">
                 <input id="moisture" type="number" inputmode="decimal" step="any" min="0" max="99" value="40" />
-                <span class="suffix">%</span>
+                <span class="suf">%</span>
               </div>
             </label>
           </div>
+          <input id="moistureSlider" type="range" min="10" max="65" step="0.5" value="40" aria-label="湿品含水率滑块" />
 
           <div style="margin-top:12px;">
-            <div class="field-label" style="margin-bottom:6px;">化验单锂含量输入口径</div>
-            <div class="mode-pills" role="group" aria-label="锂含量口径">
+            <span class="lbl" style="display:block;margin-bottom:6px;">化验单锂含量输入口径</span>
+            <div class="seg-3" role="group" aria-label="锂含量口径">
               <button type="button" class="active" data-limode="li_dry">干基 Li %</button>
               <button type="button" data-limode="li2o_wet">湿基 Li₂O %</button>
               <button type="button" data-limode="li2o_dry">干基 Li₂O %</button>
             </div>
-            <div class="input-wrap has-suffix" style="margin-top:8px;">
+            <div class="inp-wrap has-suf" style="margin-top:8px;">
               <input id="liVal" type="number" inputmode="decimal" step="any" min="0" max="100" value="17.55" />
-              <span class="suffix">%</span>
+              <span class="suf">%</span>
             </div>
-            <div id="assaySummary" class="assay-strip"></div>
+            <div id="assaySummary" class="assay-bar"></div>
           </div>
         </section>
 
-        <!-- Card 2: Acidolysis -->
+        <!-- 02 Acidolysis -->
         <section class="card">
           <div class="card-hd">
-            <div class="card-title-wrap">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
-              </div>
-              <h2 class="card-title">2. 酸解工艺与加水方式</h2>
+            <div class="card-hd-l">
+              <span class="card-num">02</span>
+              <h2 class="card-title">酸解工艺与加水方式</h2>
             </div>
-            <span class="card-tag">Li₃PO₄ + 2H₃PO₄</span>
+            <span class="card-meta">Li₃PO₄ + 2H₃PO₄</span>
           </div>
 
-          <div class="f-grid-3">
+          <div class="g3">
             <label class="field">
-              <span class="field-label">磷酸浓度</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">磷酸浓度</span>
+              <div class="inp-wrap has-suf">
                 <input id="acidConc" type="number" inputmode="decimal" step="any" min="1" max="100" value="85" />
-                <span class="suffix">%</span>
+                <span class="suf">%</span>
               </div>
             </label>
             <label class="field">
-              <span class="field-label">磷酸密度</span>
+              <span class="lbl">磷酸密度</span>
               <input id="acidDensity" type="number" inputmode="decimal" step="0.001" min="1" max="2" value="1.685" />
             </label>
             <label class="field">
-              <span class="field-label">磷酸过量</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">酸过量</span>
+              <div class="inp-wrap has-suf">
                 <input id="acidExcess" type="number" inputmode="decimal" step="any" min="0" max="100" value="10" />
-                <span class="suffix">%</span>
+                <span class="suf">%</span>
               </div>
             </label>
           </div>
+          <input id="excessSlider" type="range" min="0" max="35" step="1" value="10" aria-label="磷酸过量比例滑块" />
 
-          <div class="f-grid-3" style="margin-top:10px;">
+          <div class="g3" style="margin-top:10px;">
             <label class="field">
-              <span class="field-label">Li₂O 下限</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">浓度下限</span>
+              <div class="inp-wrap has-suf">
                 <input id="cMin" type="number" inputmode="decimal" step="any" min="1" value="85" />
-                <span class="suffix">g/L</span>
+                <span class="suf">g/L</span>
               </div>
             </label>
             <label class="field">
-              <span class="field-label">目标中心值</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">目标中心</span>
+              <div class="inp-wrap has-suf">
                 <input id="cTarget" type="number" inputmode="decimal" step="any" min="1" value="87.5" />
-                <span class="suffix">g/L</span>
+                <span class="suf">g/L</span>
               </div>
             </label>
             <label class="field">
-              <span class="field-label">Li₂O 上限</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">浓度上限</span>
+              <div class="inp-wrap has-suf">
                 <input id="cMax" type="number" inputmode="decimal" step="any" min="1" value="90" />
-                <span class="suffix">g/L</span>
+                <span class="suf">g/L</span>
               </div>
             </label>
           </div>
 
-          <div class="f-grid-2" style="margin-top:10px;">
+          <div class="g2" style="margin-top:10px;">
             <label class="field">
-              <span class="field-label">加水控制模式</span>
+              <span class="lbl">加水控制方式</span>
               <select id="waterMode">
                 <option value="one_step" selected>一步加完水 (质量法)</option>
                 <option value="two_step">先打浆 + 后定容</option>
               </select>
             </label>
             <label class="field">
-              <span class="field-label">酸解液参考密度</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">酸解液参考密度</span>
+              <div class="inp-wrap has-suf">
                 <input id="solDensity" type="number" inputmode="decimal" step="0.01" min="1" max="2" value="1.41" />
-                <span class="suffix">g/mL</span>
+                <span class="suf">g/mL</span>
               </div>
             </label>
           </div>
 
           <div id="slurryRatioWrap" class="hidden" style="margin-top:10px;">
             <label class="field">
-              <span class="field-label">打浆水倍率（相对湿品质量，流程图推荐 0.7~0.8）</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">打浆水倍率（相对湿品质量，流程图推荐 0.7~0.8）</span>
+              <div class="inp-wrap has-suf">
                 <input id="slurryRatio" type="number" inputmode="decimal" step="0.05" min="0" max="5" value="0.75" />
-                <span class="suffix">倍</span>
+                <span class="suf">×</span>
               </div>
             </label>
           </div>
         </section>
 
-        <!-- Card 3: Carbonate Re-precipitation -->
+        <!-- 03 Carbonate -->
         <section class="card">
           <div class="card-hd">
-            <div class="card-title-wrap">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 18v4"/><path d="m4.93 4.93 2.83 2.83"/><path d="m16.24 16.24 2.83 2.83"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.93 19.07 2.83-2.83"/><path d="m16.24 7.76 2.83-2.83"/></svg>
-              </div>
-              <h2 class="card-title">3. 碳酸锂反沉配浆参数</h2>
+            <div class="card-hd-l">
+              <span class="card-num">03</span>
+              <h2 class="card-title">碳酸锂反沉配浆参数</h2>
             </div>
-            <span class="card-tag">终点 pH ≈ 5.5</span>
+            <span class="card-meta">终点 pH ≈ 5.5</span>
           </div>
 
-          <div class="f-grid-3">
+          <div class="g3">
             <label class="field">
-              <span class="field-label">碳酸锂纯度</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">碳酸锂纯度</span>
+              <div class="inp-wrap has-suf">
                 <input id="carbPurity" type="number" inputmode="decimal" step="0.1" min="50" max="100" value="99.0" />
-                <span class="suffix">%</span>
+                <span class="suf">%</span>
               </div>
             </label>
             <label class="field">
-              <span class="field-label">配浆固:水 (1:X)</span>
+              <span class="lbl">配浆固:水 (1:X)</span>
               <input id="carbSlurry" type="number" inputmode="decimal" step="0.1" min="0.5" max="10" value="2.0" />
             </label>
             <label class="field">
-              <span class="field-label">实耗修正</span>
-              <div class="input-wrap has-suffix">
+              <span class="lbl">实耗修正</span>
+              <div class="inp-wrap has-suf">
                 <input id="carbFactor" type="number" inputmode="decimal" step="1" min="50" max="120" value="100" />
-                <span class="suffix">%</span>
+                <span class="suf">%</span>
               </div>
             </label>
           </div>
-          <p style="margin:10px 0 0;font-size:12px;color:var(--text-muted);">
-            按流程图 <span class="formula-pill">纯磷酸 × 1.131 ÷ 纯度</span> 计算全转化理论用量；实际反沉控终点 pH≈5.5 时，实耗通常在理论值的 85%~100% 之间。
+          <p style="margin:10px 0 0;font-size:12px;color:var(--text-3);">
+            按流程图 <span class="code-chip">纯磷酸 × 1.131 ÷ 纯度</span> 核算理论量；实际控终点 pH≈5.5 滴加，实耗多在 85%~100%。
           </p>
         </section>
       </div>
 
-      <!-- Right Column: Results -->
-      <div class="stack">
-        <!-- Hero Batch Summary Card -->
-        <section class="hero-card" aria-label="核心投料汇总">
-          <div class="hero-top">
-            <h2 class="hero-title">本锅直接投料单</h2>
-            <span id="statusBadge" class="hero-badge">稳落在目标区间</span>
+      <!-- Right: Live Telemetry & Results -->
+      <div class="col-stack">
+        <!-- Hero Precision Panel -->
+        <section class="hero" aria-label="本锅配液核心指令">
+          <div class="hero-head">
+            <div>
+              <div class="hero-kicker">BATCH DOSING TELEMETRY</div>
+              <h2 class="hero-title">本锅直接称量与操作指令</h2>
+            </div>
+            <span id="statusBadge" class="status-pill"><span class="status-dot"></span><span id="statusText">达标</span></span>
           </div>
 
-          <div class="kpi-grid">
-            <div class="kpi-box primary-glow">
-              <div class="kpi-lbl">85% 磷酸</div>
-              <div id="kpiAcidMass" class="kpi-num">—</div>
-              <div id="kpiAcidVol" class="kpi-sub">—</div>
+          <div class="hero-body">
+            <!-- Precision SVG Vessel -->
+            <div class="vessel-card">
+              <svg width="96" height="118" viewBox="0 0 96 118" aria-label="酸解液液位示意图">
+                <defs>
+                  <linearGradient id="liqGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.85"/>
+                    <stop offset="100%" stop-color="#0f766e" stop-opacity="0.95"/>
+                  </linearGradient>
+                  <clipPath id="beakerClip">
+                    <rect x="20" y="16" width="56" height="86" rx="8"/>
+                  </clipPath>
+                </defs>
+                <!-- Liquid fill -->
+                <g clip-path="url(#beakerClip)">
+                  <rect id="vesselLiq" x="20" y="42" width="56" height="60" fill="url(#liqGrad)"/>
+                  <path id="vesselWave" d="M20 42 Q34 39 48 42 T76 42" fill="none" stroke="#99f6e4" stroke-width="1.5"/>
+                </g>
+                <!-- Beaker outline -->
+                <path d="M16 14 L20 16 L20 94 A8 8 0 0 0 28 102 L68 102 A8 8 0 0 0 76 94 L76 16 L80 14" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2" stroke-linecap="round"/>
+                <!-- Tick marks -->
+                <line x1="25" y1="34" x2="34" y2="34" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <line x1="25" y1="52" x2="38" y2="52" stroke="rgba(255,255,255,0.65)" stroke-width="1.4"/>
+                <line x1="25" y1="70" x2="34" y2="70" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <line x1="25" y1="88" x2="34" y2="88" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
+                <text id="vesselConcText" x="48" y="76" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700" font-family="ui-monospace, monospace">87.7</text>
+                <text x="48" y="90" text-anchor="middle" fill="#ccfbf1" font-size="9" font-family="ui-monospace, monospace">g/L Li2O</text>
+              </svg>
+              <div id="vesselVolCaption" class="vessel-caption">—</div>
             </div>
-            <div class="kpi-box primary-glow">
-              <div id="kpiWaterLabel" class="kpi-lbl">一步加纯水</div>
-              <div id="kpiWaterMass" class="kpi-num">—</div>
-              <div id="kpiWaterSub" class="kpi-sub">—</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-lbl">反沉碳酸锂</div>
-              <div id="kpiCarbMass" class="kpi-num">—</div>
-              <div id="kpiCarbSub" class="kpi-sub">—</div>
-            </div>
-            <div class="kpi-box">
-              <div class="kpi-lbl">配浆水 (1:X)</div>
-              <div id="kpiCarbWater" class="kpi-num">—</div>
-              <div id="kpiCarbTotal" class="kpi-sub">—</div>
+
+            <!-- 4 KPI Cells -->
+            <div class="readout-grid">
+              <div class="readout em">
+                <div class="r-lbl">① 85% 磷酸加入量</div>
+                <div id="kpiAcidMass" class="r-val">—</div>
+                <div id="kpiAcidVol" class="r-sub">—</div>
+              </div>
+              <div class="readout em">
+                <div id="kpiWaterLabel" class="r-lbl">② 一步加纯水</div>
+                <div id="kpiWaterMass" class="r-val">—</div>
+                <div id="kpiWaterSub" class="r-sub">—</div>
+              </div>
+              <div class="readout">
+                <div class="r-lbl">③ 反沉碳酸锂</div>
+                <div id="kpiCarbMass" class="r-val">—</div>
+                <div id="kpiCarbSub" class="r-sub">—</div>
+              </div>
+              <div class="readout">
+                <div class="r-lbl">④ 碳酸锂配浆水</div>
+                <div id="kpiCarbWater" class="r-val">—</div>
+                <div id="kpiCarbTotal" class="r-sub">—</div>
+              </div>
             </div>
           </div>
 
-          <!-- Interactive Concentration Gauge -->
-          <div class="gauge-wrap">
-            <div class="gauge-head">
-              <span>预计酸解液 Li₂O 浓度分布（随密度 ±0.03 波动）</span>
-              <strong id="gaugeReadout" style="color:#fff;">—</strong>
+          <!-- Concentration Gauge -->
+          <div class="gauge">
+            <div class="gauge-top">
+              <span>预计成品 Li₂O 浓度分布（随密度波动）</span>
+              <strong id="gaugeReadout" style="color:#ffffff;font-family:var(--mono);">—</strong>
             </div>
             <div class="gauge-track">
-              <div id="gaugeSafe" class="gauge-safe-zone"></div>
-              <div id="gaugeSpread" class="gauge-spread"></div>
-              <div id="gaugeDot" class="gauge-dot"></div>
+              <div id="gaugeSafe" class="gauge-safe"></div>
+              <div id="gaugeSpan" class="gauge-span"></div>
+              <div id="gaugePin" class="gauge-pin"></div>
             </div>
-            <div class="gauge-ticks">
+            <div class="gauge-scale">
               <span>70 g/L</span>
               <span id="tickMin">85</span>
               <span id="tickMax">90</span>
@@ -647,32 +778,28 @@
           </div>
         </section>
 
-        <!-- Acidolysis Detail + Volume Breakdown -->
+        <!-- Volume Composition & Density Check -->
         <section class="card">
           <div class="card-hd">
-            <div class="card-title-wrap">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16h8"/><path d="M7 11h12"/><path d="M7 6h3"/></svg>
-              </div>
-              <h2 class="card-title">一、酸解液体积构成与密度校验</h2>
+            <div class="card-hd-l">
+              <span class="card-num">A</span>
+              <h2 class="card-title">酸解液体积构成与密度敏感性</h2>
             </div>
-            <span id="kpiLi2OTag" class="card-tag">Li₂O —</span>
+            <span id="kpiLi2OTag" class="card-meta">—</span>
           </div>
 
-          <div class="vol-bar-wrap">
-            <div id="volBar" class="vol-bar" aria-label="溶液体积组成条"></div>
-            <div id="volLegend" class="vol-legend"></div>
-          </div>
+          <div id="volBar" class="vol-bar" aria-label="溶液体积组成"></div>
+          <div id="volLegend" class="vol-legend"></div>
 
-          <div id="densityCheck" class="density-grid"></div>
+          <div id="densityCheck" class="d-grid"></div>
 
-          <div class="tbl-wrap" style="margin-top:12px;">
+          <div class="tbl-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>酸解明细项目</th>
+                  <th>酸解明细</th>
                   <th class="num">数值</th>
-                  <th>说明</th>
+                  <th>工艺备注</th>
                 </tr>
               </thead>
               <tbody id="acidTableBody"></tbody>
@@ -683,20 +810,17 @@
         <!-- Carbonate Detail -->
         <section class="card">
           <div class="card-hd">
-            <div class="card-title-wrap">
-              <div class="card-icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
-              </div>
-              <h2 class="card-title">二、碳酸锂反沉投料明细</h2>
+            <div class="card-hd-l">
+              <span class="card-num">B</span>
+              <h2 class="card-title">碳酸锂反沉配浆明细</h2>
             </div>
-            <span class="card-tag">LiH₂PO₄ + Li₂CO₃ → Li₃PO₄↓</span>
+            <span class="card-meta">LiH₂PO₄ + Li₂CO₃ → Li₃PO₄↓</span>
           </div>
-
           <div class="tbl-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>反沉明细项目</th>
+                  <th>反沉明细</th>
                   <th class="num">数值</th>
                   <th>计算依据</th>
                 </tr>
@@ -706,10 +830,22 @@
           </div>
         </section>
 
-        <!-- Accordion: Formal Calculation Steps + Shortcut -->
+        <!-- Saved Snapshots Comparison -->
+        <section id="snapCard" class="card hidden">
+          <div class="card-hd">
+            <div class="card-hd-l">
+              <span class="card-num">C</span>
+              <h2 class="card-title">已暂存方案对比</h2>
+            </div>
+            <button id="clearSnapsBtn" type="button" class="pill" style="min-height:28px;padding:0 10px;font-size:11px;">清空</button>
+          </div>
+          <div id="snapList" class="snap-list"></div>
+        </section>
+
+        <!-- Accordion Steps -->
         <section class="card">
           <button id="toggleSteps" type="button" class="acc-btn" aria-expanded="false">
-            <span>三、极简速算式 &amp; 完整分步过程（点击展开）</span>
+            <span>极简速算式 &amp; 完整分步推演（点击展开）</span>
             <svg id="stepsChevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s ease;" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
           </button>
           <div id="stepsBody" class="acc-body hidden"></div>
@@ -718,21 +854,20 @@
     </div>
   </div>
 
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite">已复制配料单</div>
+
   <!-- Sticky Mobile Action Dock -->
-  <div class="mobile-dock">
-    <div id="dockSummary" class="dock-summary">酸 — · 水 — · 碳 —</div>
-    <button id="dockCopyBtn" type="button" class="btn btn-primary" style="flex-shrink:0;">
+  <div class="dock">
+    <div id="dockSummary" class="dock-text">酸 — · 水 — · 碳 —</div>
+    <button id="dockCopyBtn" type="button" class="btn btn-ink" style="flex-shrink:0;">
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-      <span id="dockCopyText">复制配料单</span>
+      <span>复制配料单</span>
     </button>
   </div>
 
   <script>
-    const M_LI = 6.941;
-    const M_O = 15.999;
-    const M_P = 30.974;
-    const M_H = 1.008;
-    const M_C = 12.011;
+    const M_LI = 6.941, M_O = 15.999, M_P = 30.974, M_H = 1.008, M_C = 12.011;
     const M_LI2O = 2 * M_LI + M_O;
     const M_LI3PO4 = 3 * M_LI + M_P + 4 * M_O;
     const M_H3PO4 = 3 * M_H + M_P + 4 * M_O;
@@ -741,53 +876,65 @@
     const FACTOR_H3PO4_TO_LI2CO3 = (1.5 * M_LI2CO3) / M_H3PO4;
 
     let unit = 'g';
+    let currentLiMode = 'li_dry';
     let lastCopyText = '';
+    let lastSnapshotPayload = null;
+    let snapshots = [];
 
     const $ = id => document.getElementById(id);
     const els = {
-      mWet: $('mWet'), moisture: $('moisture'), liVal: $('liVal'),
-      acidConc: $('acidConc'), acidDensity: $('acidDensity'), acidExcess: $('acidExcess'),
+      mWet: $('mWet'), moisture: $('moisture'), moistureSlider: $('moistureSlider'), moistureRead: $('moistureRead'),
+      liVal: $('liVal'), acidConc: $('acidConc'), acidDensity: $('acidDensity'),
+      acidExcess: $('acidExcess'), excessSlider: $('excessSlider'),
       cMin: $('cMin'), cTarget: $('cTarget'), cMax: $('cMax'),
       waterMode: $('waterMode'), solDensity: $('solDensity'), slurryRatio: $('slurryRatio'),
       slurryRatioWrap: $('slurryRatioWrap'), carbPurity: $('carbPurity'), carbSlurry: $('carbSlurry'),
       carbFactor: $('carbFactor'), assaySummary: $('assaySummary'),
-      flowStep1: $('flowStep1'), flowStep2: $('flowStep2'), flowStep3: $('flowStep3'),
+      pipe1Val: $('pipe1Val'), pipe1Badge: $('pipe1Badge'),
+      pipe2Val: $('pipe2Val'), pipe2Badge: $('pipe2Badge'),
+      pipe3Val: $('pipe3Val'), pipe3Badge: $('pipe3Badge'),
       kpiAcidMass: $('kpiAcidMass'), kpiAcidVol: $('kpiAcidVol'),
       kpiWaterLabel: $('kpiWaterLabel'), kpiWaterMass: $('kpiWaterMass'), kpiWaterSub: $('kpiWaterSub'),
       kpiCarbMass: $('kpiCarbMass'), kpiCarbSub: $('kpiCarbSub'),
       kpiCarbWater: $('kpiCarbWater'), kpiCarbTotal: $('kpiCarbTotal'),
-      kpiLi2OTag: $('kpiLi2OTag'), statusBadge: $('statusBadge'),
-      gaugeReadout: $('gaugeReadout'), gaugeSafe: $('gaugeSafe'), gaugeSpread: $('gaugeSpread'),
-      gaugeDot: $('gaugeDot'), tickMin: $('tickMin'), tickMax: $('tickMax'),
+      kpiLi2OTag: $('kpiLi2OTag'), statusBadge: $('statusBadge'), statusText: $('statusText'),
+      vesselLiq: $('vesselLiq'), vesselWave: $('vesselWave'),
+      vesselConcText: $('vesselConcText'), vesselVolCaption: $('vesselVolCaption'),
+      gaugeReadout: $('gaugeReadout'), gaugeSafe: $('gaugeSafe'), gaugeSpan: $('gaugeSpan'),
+      gaugePin: $('gaugePin'), tickMin: $('tickMin'), tickMax: $('tickMax'),
       volBar: $('volBar'), volLegend: $('volLegend'),
       densityCheck: $('densityCheck'), acidTableBody: $('acidTableBody'), carbTableBody: $('carbTableBody'),
       stepsBody: $('stepsBody'), toggleSteps: $('toggleSteps'), stepsChevron: $('stepsChevron'),
-      unitG: $('unitG'), unitKg: $('unitKg'), resetBtn: $('resetBtn'),
-      copyBtn: $('copyBtn'), copyBtnText: $('copyBtnText'),
-      dockSummary: $('dockSummary'), dockCopyBtn: $('dockCopyBtn'), dockCopyText: $('dockCopyText'),
-      themeBtn: $('themeBtn'), themeIconSun: $('themeIconSun'), themeIconMoon: $('themeIconMoon')
+      unitG: $('unitG'), unitKg: $('unitKg'), resetBtn: $('resetBtn'), copyBtn: $('copyBtn'),
+      printBtn: $('printBtn'), dockSummary: $('dockSummary'), dockCopyBtn: $('dockCopyBtn'),
+      themeBtn: $('themeBtn'), iconSun: $('iconSun'), iconMoon: $('iconMoon'),
+      saveSnapBtn: $('saveSnapBtn'), snapCard: $('snapCard'), snapList: $('snapList'), clearSnapsBtn: $('clearSnapsBtn'),
+      toast: $('toast')
     };
-
-    let currentLiMode = 'li_dry';
 
     const fmt = (v, d = 2) => (isFinite(v) ? Number(v).toFixed(d) : '—');
     const uMass = () => (unit === 'g' ? 'g' : 'kg');
     const uVol = () => (unit === 'g' ? 'mL' : 'L');
 
-    // Theme handling
+    let toastTimer;
+    function showToast(msg) {
+      els.toast.textContent = msg;
+      els.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => els.toast.classList.remove('show'), 1800);
+    }
+
     function applyTheme(dark) {
       document.documentElement.classList.toggle('dark', dark);
-      els.themeIconSun.classList.toggle('hidden', !dark);
-      els.themeIconMoon.classList.toggle('hidden', dark);
-      try { localStorage.setItem('li3po4_theme', dark ? 'dark' : 'light'); } catch {}
+      els.iconSun.classList.toggle('hidden', !dark);
+      els.iconMoon.classList.toggle('hidden', dark);
+      try { localStorage.setItem('li3po4_theme_v2', dark ? 'dark' : 'light'); } catch {}
     }
     try {
-      const saved = localStorage.getItem('li3po4_theme');
+      const saved = localStorage.getItem('li3po4_theme_v2');
       if (saved === 'dark') applyTheme(true);
     } catch {}
-    els.themeBtn.addEventListener('click', () => {
-      applyTheme(!document.documentElement.classList.contains('dark'));
-    });
+    els.themeBtn.addEventListener('click', () => applyTheme(!document.documentElement.classList.contains('dark')));
 
     function setUnit(next, keepValue = false) {
       if (unit === next) return;
@@ -827,9 +974,16 @@
       });
     });
 
+    // Sync sliders
+    els.moistureSlider.addEventListener('input', () => { els.moisture.value = els.moistureSlider.value; calc(); });
+    els.moisture.addEventListener('input', () => { els.moistureSlider.value = els.moisture.value; });
+    els.excessSlider.addEventListener('input', () => { els.acidExcess.value = els.excessSlider.value; calc(); });
+    els.acidExcess.addEventListener('input', () => { els.excessSlider.value = els.acidExcess.value; });
+
     function calc() {
       const mWet = Math.max(0, parseFloat(els.mWet.value) || 0);
       const wH2O = Math.min(0.99, Math.max(0, (parseFloat(els.moisture.value) || 0) / 100));
+      els.moistureRead.textContent = `${fmt(wH2O * 100, 1)}%`;
       const liRaw = Math.max(0, (parseFloat(els.liVal.value) || 0) / 100);
       const acidConc = Math.min(1, Math.max(0.01, (parseFloat(els.acidConc.value) || 85) / 100));
       const acidRho = Math.max(0.5, parseFloat(els.acidDensity.value) || 1.685);
@@ -846,7 +1000,6 @@
 
       els.slurryRatioWrap.classList.toggle('hidden', waterMode !== 'two_step');
 
-      // Assay conversion
       let wLiDry = 0, wLi2ODry = 0, wLi2OWet = 0;
       const dryFrac = 1 - wH2O;
       if (currentLiMode === 'li_dry') {
@@ -857,9 +1010,9 @@
         wLi2OWet = liRaw; wLi2ODry = dryFrac > 0 ? wLi2OWet / dryFrac : 0; wLiDry = wLi2ODry / FACTOR_LI_TO_LI2O;
       }
       els.assaySummary.innerHTML =
-        `<span>干基 Li <b>${fmt(wLiDry * 100, 2)}%</b></span>` +
-        `<span>干基 Li₂O <b>${fmt(wLi2ODry * 100, 2)}%</b></span>` +
-        `<span>湿基 Li₂O <b>${fmt(wLi2OWet * 100, 2)}%</b></span>`;
+        `<div class="assay-item"><span>干基 Li</span><strong>${fmt(wLiDry * 100, 2)}%</strong></div>` +
+        `<div class="assay-item"><span>干基 Li₂O</span><strong>${fmt(wLi2ODry * 100, 2)}%</strong></div>` +
+        `<div class="assay-item"><span>湿基 Li₂O</span><strong>${fmt(wLi2OWet * 100, 2)}%</strong></div>`;
 
       const scale = unit === 'g' ? 1 : 1000;
       const mWetG = mWet * scale;
@@ -893,7 +1046,6 @@
       const actualTotalMassG = mWetG + mAcidSolActG + mWaterAddOneStepG;
       const vSoluteEstML = nLi * 37.5 + ((mAcidPureActG - mAcidPureTheoG) / M_H3PO4) * 48.7;
 
-      // Carbonate stage
       const mCarbTheoG = (mAcidPureActG * FACTOR_H3PO4_TO_LI2CO3) / carbPurity;
       const mCarbActG = mCarbTheoG * carbFactor;
       const mCarbWaterG = mCarbActG * carbSlurry;
@@ -902,21 +1054,24 @@
 
       const um = uMass(), uv = uVol();
 
-      // Top process strip
-      els.flowStep1.textContent = `${fmt(mWet, 1)} ${um} 湿品 · 含 Li₂O ${fmt(mLi2OG / scale, 2)} ${um}`;
-      els.flowStep2.textContent = `加酸 ${fmt(mAcidSolActG / scale, 1)} ${um} · 加水 ${fmt(mWaterAddOneStepG / scale, 1)} ${uv}`;
-      els.flowStep3.textContent = `碳酸锂 ${fmt(mCarbActG / scale, 1)} ${um} · 配浆水 ${fmt(mCarbWaterG / scale, 1)} ${uv}`;
+      // Pipeline nodes
+      els.pipe1Val.textContent = `${fmt(mWet, 1)} ${um} (干基 ${fmt(mDryG / scale, 1)} ${um})`;
+      els.pipe1Badge.textContent = `Li₂O ${fmt(mLi2OG / scale, 2)} ${um}`;
+      els.pipe2Val.textContent = `酸 ${fmt(mAcidSolActG / scale, 1)} ${um} + 水 ${fmt(mWaterAddOneStepG / scale, 1)} ${uv}`;
+      els.pipe2Badge.textContent = `${fmt(actualTotalMassG / solRho / scale, 1)} ${uv}`;
+      els.pipe3Val.textContent = `Li₂CO₃ ${fmt(mCarbActG / scale, 1)} ${um} + 水 ${fmt(mCarbWaterG / scale, 1)} ${uv}`;
+      els.pipe3Badge.textContent = `产物 ≤ ${fmt(mLi3PO4TotalYieldG / scale, 1)} ${um}`;
 
-      // Hero KPIs
+      // Hero readouts
       els.kpiAcidMass.textContent = `${fmt(mAcidSolActG / scale, 1)} ${um}`;
       els.kpiAcidVol.textContent = `约 ${fmt(vAcidActML / scale, 1)} ${uv} (+${fmt(excess * 100, 0)}%)`;
 
       if (waterMode === 'one_step') {
-        els.kpiWaterLabel.textContent = '一步加纯水';
+        els.kpiWaterLabel.textContent = '② 一步加纯水';
         els.kpiWaterMass.textContent = `${fmt(mWaterAddOneStepG / scale, 1)} ${uv}`;
         els.kpiWaterSub.textContent = `稳妥 ${fmt(mWaterAddMinG / scale, 1)}~${fmt(mWaterAddMaxG / scale, 1)} ${uv}`;
       } else {
-        els.kpiWaterLabel.textContent = '定容总体积';
+        els.kpiWaterLabel.textContent = '② 定容总体积';
         els.kpiWaterMass.textContent = `${fmt(vTargetMidML / scale, 1)} ${uv}`;
         els.kpiWaterSub.textContent = `打浆 ${fmt(mSlurryWaterG / scale, 1)} + 补 ~${fmt(mTopUpWaterEstG / scale, 1)} ${uv}`;
       }
@@ -927,28 +1082,36 @@
       els.kpiCarbTotal.textContent = `1:${fmt(carbSlurry, 1)} 浆总重 ${fmt(mCarbSlurryTotalG / scale, 1)} ${um}`;
       els.kpiLi2OTag.textContent = `有效 Li₂O ${fmt(mLi2OG / scale, 2)} ${um}`;
 
-      // Concentration Gauge (scale 70 to 105 g/L)
-      const gMin = 70, gMax = 105, gSpan = gMax - gMin;
-      const toPct = val => Math.max(0, Math.min(100, ((val - gMin) / gSpan) * 100));
-      const safeLeft = toPct(cMin);
-      const safeRight = toPct(cMax);
-      els.gaugeSafe.style.left = `${safeLeft}%`;
-      els.gaugeSafe.style.width = `${Math.max(2, safeRight - safeLeft)}%`;
-      els.tickMin.textContent = fmt(cMin, 0);
-      els.tickMax.textContent = fmt(cMax, 0);
-
+      // Density scenarios
       const rhoLow = Math.max(1.05, +(solRho - 0.03).toFixed(2));
       const rhoHigh = +(solRho + 0.02).toFixed(2);
       const cAtLow = actualTotalMassG > 0 ? (mLi2OG / (actualTotalMassG / rhoLow)) * 1000 : 0;
       const cAtMid = actualTotalMassG > 0 ? (mLi2OG / (actualTotalMassG / solRho)) * 1000 : 0;
       const cAtHigh = actualTotalMassG > 0 ? (mLi2OG / (actualTotalMassG / rhoHigh)) * 1000 : 0;
 
+      // Update SVG Vessel fill level based on cTarget (higher conc -> slightly lower relative fill or normalized around 62%)
+      const vEstMid = actualTotalMassG / solRho;
+      const ratioPct = Math.max(0.28, Math.min(0.88, 0.60 * (87.5 / Math.max(40, cAtMid))));
+      const topY = 102 - Math.round(80 * ratioPct);
+      els.vesselLiq.setAttribute('y', topY);
+      els.vesselLiq.setAttribute('height', 102 - topY);
+      els.vesselWave.setAttribute('d', `M20 ${topY} Q34 ${topY - 3} 48 ${topY} T76 ${topY}`);
+      els.vesselConcText.textContent = fmt(waterMode === 'one_step' ? cAtMid : cTarget, 1);
+      els.vesselVolCaption.textContent = `总体积 ≈ ${fmt((waterMode === 'one_step' ? vEstMid : vTargetMidML) / scale, 1)} ${uv}`;
+
+      // Concentration Gauge
+      const gMin = 70, gMax = 105, gSpan = gMax - gMin;
+      const toPct = val => Math.max(0, Math.min(100, ((val - gMin) / gSpan) * 100));
+      els.gaugeSafe.style.left = `${toPct(cMin)}%`;
+      els.gaugeSafe.style.width = `${Math.max(2, toPct(cMax) - toPct(cMin))}%`;
+      els.tickMin.textContent = fmt(cMin, 0);
+      els.tickMax.textContent = fmt(cMax, 0);
       els.gaugeSpread.style.left = `${toPct(cAtLow)}%`;
       els.gaugeSpread.style.width = `${Math.max(2, toPct(cAtHigh) - toPct(cAtLow))}%`;
-      els.gaugeDot.style.left = `${toPct(cAtMid)}%`;
+      els.gaugePin.style.left = `${toPct(cAtMid)}%`;
       els.gaugeReadout.textContent = `${fmt(cAtLow, 1)} ~ ${fmt(cAtHigh, 1)} g/L (中值 ${fmt(cAtMid, 1)})`;
 
-      // Volume stacked bar
+      // Volume Stacked Bar
       const vTotalBar = mSampleWaterG + mAcidWaterG + vSoluteEstML + mWaterAddOneStepG;
       const segs = [
         { name: '湿品自带水', v: mSampleWaterG, color: '#38bdf8' },
@@ -958,13 +1121,13 @@
       ];
       els.volBar.innerHTML = segs.map(s => {
         const w = vTotalBar > 0 ? (s.v / vTotalBar) * 100 : 25;
-        return `<div class="vol-seg" style="width:${w}%;background:${s.color};" title="${s.name}: ${fmt(s.v / scale, 1)} ${uv}"></div>`;
+        return `<div class="vol-seg" style="width:${w}%;background:${s.color};"></div>`;
       }).join('');
       els.volLegend.innerHTML = segs.map(s =>
-        `<span class="legend-item"><span class="dot" style="background:${s.color};"></span>${s.name} ${fmt(s.v / scale, 1)} ${uv}</span>`
+        `<span class="leg-item"><span class="leg-dot" style="background:${s.color};"></span>${s.name} ${fmt(s.v / scale, 1)} ${uv}</span>`
       ).join('');
 
-      // Density sensitivity cards
+      // Density Sensitivity Grid
       const rhos = [
         { label: '密度偏低', r: rhoLow, c: cAtLow },
         { label: '参考中值', r: solRho, c: cAtMid },
@@ -976,23 +1139,23 @@
         const ok = item.c >= cMin && item.c <= cMax;
         if (!ok) allInRange = false;
         return `
-          <div class="d-card ${ok ? '' : 'warn'}">
+          <div class="d-box ${ok ? '' : 'warn'}">
             <div class="d-lbl">${item.label} (${fmt(item.r, 2)})</div>
             <div class="d-val">${fmt(item.c, 1)} g/L</div>
-            <div class="d-vol">约 ${fmt(vML / scale, 1)} ${uv}</div>
+            <div class="d-sub">约 ${fmt(vML / scale, 1)} ${uv}</div>
           </div>`;
       }).join('');
 
       if (waterMode === 'two_step') {
         const over = mSlurryWaterG + mSampleWaterG + mAcidWaterG + vSoluteEstML > vTargetMaxML;
-        els.statusBadge.textContent = over ? '打浆水偏大，将超定容体积' : `定容至 ${fmt(vTargetMidML / scale, 1)} ${uv}`;
-        els.statusBadge.className = 'hero-badge' + (over ? ' warn' : '');
+        els.statusText.textContent = over ? '打浆水偏大，将超定容体积' : `定容至 ${fmt(vTargetMidML / scale, 1)} ${uv}`;
+        els.statusBadge.className = 'status-pill' + (over ? ' warn' : '');
       } else {
-        els.statusBadge.textContent = allInRange ? `稳落在 ${cMin}~${cMax} g/L 区间` : '部分密度超出目标区间';
-        els.statusBadge.className = 'hero-badge' + (allInRange ? '' : ' warn');
+        els.statusText.textContent = allInRange ? `稳落在 ${cMin}~${cMax} g/L` : '部分密度超出区间';
+        els.statusBadge.className = 'status-pill' + (allInRange ? '' : ' warn');
       }
 
-      // Acid Table
+      // Tables
       const acidRows = [
         ['湿品干基 / 自带水', `${fmt(mDryG / scale, 2)} / ${fmt(mSampleWaterG / scale, 2)} ${um}`, `含水 ${fmt(wH2O * 100, 1)}%`],
         ['有效 Li₃PO₄ 折算量', `${fmt(mLi3PO4EqG / scale, 2)} ${um}`, `Li ${fmt(nLi, 4)} mol`],
@@ -1007,7 +1170,6 @@
         `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="note">${r[2]}</td></tr>`
       ).join('');
 
-      // Carbonate Table
       const carbRows = [
         ['折合纯磷酸 (100% H₃PO₄)', `${fmt(mAcidPureActG / scale, 2)} ${um}`, `${fmt(mAcidSolActG / scale, 2)} × ${fmt(acidConc * 100, 0)}%`],
         ['理论碳酸锂需求 (100% 转化)', `${fmt(mCarbTheoG / scale, 2)} ${um}`, `纯酸 × 1.131 ÷ ${fmt(carbPurity * 100, 1)}%`],
@@ -1019,24 +1181,27 @@
         `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="note">${r[2]}</td></tr>`
       ).join('');
 
-      // Steps & Shortcut
       const kAcid = (2 / 3) * (M_H3PO4 / (M_LI2O / 2)) / acidConc * (1 + excess);
       const kWater = (1000 / cTarget) * solRho - kAcid;
       els.stepsBody.innerHTML = `
-        <p><span class="formula-pill">日常速算</span> 设湿品有效 Li₂O 为 M<sub>氧</sub>，则：85% 磷酸 = M<sub>氧</sub> × <b>${fmt(kAcid, 2)}</b>；一步加水 = M<sub>氧</sub> × <b>${fmt(kWater, 2)}</b> − 湿品重；理论碳酸锂 = 纯磷酸 × 1.131 ÷ 纯度。</p>
+        <p><span class="code-chip">日常速算</span> 设湿品有效 Li₂O 为 M<sub>氧</sub>：85% 磷酸 = M<sub>氧</sub> × <b>${fmt(kAcid, 2)}</b>；一步加水 = M<sub>氧</sub> × <b>${fmt(kWater, 2)}</b> − 湿品重；理论碳酸锂 = 纯磷酸 × 1.131 ÷ 纯度。</p>
         <p><b>1. 湿品折算：</b>干基 = ${fmt(mWet, 2)} × (1 − ${fmt(wH2O * 100, 1)}%) = <b>${fmt(mDryG / scale, 2)} ${um}</b>（自带水 <b>${fmt(mSampleWaterG / scale, 2)} ${um}</b>）；含 Li = <b>${fmt(mLiG / scale, 3)} ${um}</b>（${fmt(nLi, 4)} mol），折合 Li₂O = <b>${fmt(mLi2OG / scale, 2)} ${um}</b>（湿基 ${fmt(wLi2OWet * 100, 2)}%）。</p>
         <p><b>2. 磷酸计算：</b>由 Li₃PO₄ + 2H₃PO₄ → 3LiH₂PO₄，理论纯酸 = ${fmt(nLi, 4)} × 2/3 × 97.994 = <b>${fmt(mAcidPureTheoG / scale, 2)} ${um}</b>；折算 ${fmt(acidConc * 100, 0)}% 磷酸并过量 ${fmt(excess * 100, 0)}% 得 <b>${fmt(mAcidSolActG / scale, 2)} ${um}</b>（约 ${fmt(vAcidActML / scale, 2)} ${uv}）。</p>
-        <p><b>3. 加水计算：</b>目标中值 ${cTarget} g/L 对应体积 = ${fmt(mLi2OG / scale, 2)} ÷ ${cTarget} × 1000 = <b>${fmt(vTargetMidML / scale, 1)} ${uv}</b>；按密度 ${fmt(solRho, 2)} 计，全锅总重 ≈ <b>${fmt(mTotalTargetG / scale, 1)} ${um}</b>，扣除湿品 ${fmt(mWet, 2)} ${um} 与磷酸 ${fmt(mAcidSolActG / scale, 2)} ${um}，需补加纯水 = <b>${fmt(mWaterAddOneStepG / scale, 1)} ${uv}</b>。</p>
+        <p><b>3. 加水计算：</b>目标中值 ${cTarget} g/L 对应体积 = ${fmt(mLi2OG / scale, 2)} ÷ ${cTarget} × 1000 = <b>${fmt(vTargetMidML / scale, 1)} ${uv}</b>；按密度 ${fmt(solRho, 2)} 计，全锅总重 ≈ <b>${fmt(mTotalTargetG / scale, 1)} ${um}</b>，扣除湿品与磷酸后需补水 = <b>${fmt(mWaterAddOneStepG / scale, 1)} ${uv}</b>。</p>
         <p><b>4. 碳酸锂反沉：</b>全转化消耗纯酸按 1.5 mol Li₂CO₃ / mol H₃PO₄（质量比 1.131）计：${fmt(mAcidPureActG / scale, 2)} × 1.131 ÷ ${fmt(carbPurity, 3)} × ${fmt(carbFactor, 2)} = <b>${fmt(mCarbActG / scale, 2)} ${um}</b>，按 1:${fmt(carbSlurry, 1)} 加水 <b>${fmt(mCarbWaterG / scale, 1)} ${uv}</b> 配浆，控终点 pH≈5.5。</p>
       `;
 
-      // Mobile sticky dock
       els.dockSummary.innerHTML =
         `酸 <b>${fmt(mAcidSolActG / scale, 1)}${um}</b> · ` +
         (waterMode === 'one_step'
           ? `水 <b>${fmt(mWaterAddOneStepG / scale, 0)}${uv}</b> · `
           : `定容 <b>${fmt(vTargetMidML / scale, 0)}${uv}</b> · `) +
-        `碳酸锂 <b>${fmt(mCarbActG / scale, 1)}${um}</b>`;
+        `碳 <b>${fmt(mCarbActG / scale, 1)}${um}</b>`;
+
+      lastSnapshotPayload = {
+        title: `湿品 ${fmt(mWet, 0)}${um} · 含水${fmt(wH2O * 100, 0)}% · 过量${fmt(excess * 100, 0)}%`,
+        detail: `磷酸 ${fmt(mAcidSolActG / scale, 1)}${um} / 加水 ${fmt(mWaterAddOneStepG / scale, 1)}${uv} / 碳酸锂 ${fmt(mCarbActG / scale, 1)}${um} (浆水 ${fmt(mCarbWaterG / scale, 1)}${uv}) · 预计 ${fmt(cAtMid, 1)} g/L`
+      };
 
       lastCopyText = [
         '【磷酸锂酸解 & 碳酸锂反沉配料单】',
@@ -1048,6 +1213,30 @@
         `4. 反沉碳酸锂：${fmt(mCarbActG / scale, 2)} ${um}（纯度 ${fmt(carbPurity * 100, 1)}%），按 1:${fmt(carbSlurry, 1)} 加水 ${fmt(mCarbWaterG / scale, 1)} ${uv} 配浆（终点 pH≈5.5 滴加控制）`
       ].join('\n');
     }
+
+    function renderSnapshots() {
+      els.snapCard.classList.toggle('hidden', snapshots.length === 0);
+      els.snapList.innerHTML = snapshots.map((s, idx) => `
+        <div class="snap-row">
+          <div>
+            <div class="snap-meta">#${idx + 1} · ${s.title}</div>
+            <div class="snap-sub">${s.detail}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    els.saveSnapBtn.addEventListener('click', () => {
+      if (!lastSnapshotPayload) return;
+      snapshots.unshift(lastSnapshotPayload);
+      if (snapshots.length > 5) snapshots.pop();
+      renderSnapshots();
+      showToast('已暂存至方案对比列表');
+    });
+    els.clearSnapsBtn.addEventListener('click', () => {
+      snapshots = [];
+      renderSnapshots();
+    });
 
     document.querySelectorAll('input, select').forEach(el => {
       el.addEventListener('input', calc);
@@ -1064,20 +1253,20 @@
 
     els.resetBtn.addEventListener('click', () => {
       unit = 'kg'; setUnit('g', true);
-      els.mWet.value = 100; els.moisture.value = 40;
+      els.mWet.value = 100; els.moisture.value = 40; els.moistureSlider.value = 40;
       setLiMode('li_dry'); els.liVal.value = 17.55;
-      els.acidConc.value = 85; els.acidDensity.value = 1.685; els.acidExcess.value = 10;
+      els.acidConc.value = 85; els.acidDensity.value = 1.685; els.acidExcess.value = 10; els.excessSlider.value = 10;
       els.cMin.value = 85; els.cTarget.value = 87.5; els.cMax.value = 90;
       els.waterMode.value = 'one_step'; els.solDensity.value = 1.41; els.slurryRatio.value = 0.75;
       els.carbPurity.value = 99.0; els.carbSlurry.value = 2.0; els.carbFactor.value = 100;
       document.querySelectorAll('[data-preset]').forEach(b => b.classList.toggle('active', b.dataset.preset === '100g'));
       calc();
+      showToast('已重置为 100g 默认参数');
     });
 
-    async function doCopy(labelEl) {
+    async function doCopy() {
       try {
         await navigator.clipboard.writeText(lastCopyText);
-        labelEl.textContent = '已复制';
       } catch {
         const ta = document.createElement('textarea');
         ta.value = lastCopyText;
@@ -1085,13 +1274,13 @@
         ta.select();
         document.execCommand('copy');
         document.body.removeChild(ta);
-        labelEl.textContent = '已复制';
       }
-      setTimeout(() => { labelEl.textContent = '复制配料单'; }, 1500);
+      showToast('已复制配料单到剪贴板');
     }
 
-    els.copyBtn.addEventListener('click', () => doCopy(els.copyBtnText));
-    els.dockCopyBtn.addEventListener('click', () => doCopy(els.dockCopyText));
+    els.copyBtn.addEventListener('click', doCopy);
+    els.dockCopyBtn.addEventListener('click', doCopy);
+    els.printBtn.addEventListener('click', () => window.print());
 
     calc();
   </script>
