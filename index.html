@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>磷酸锂酸解与碳酸锂反沉配液计算器</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f7fa;
+      color: #1e293b;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid #cbd5e1;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 700; color: #0f172a; }
+    .subtitle { margin: 3px 0 0; font-size: 12px; color: #64748b; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .seg {
+      display: inline-flex; background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 2px;
+    }
+    .seg button {
+      border: none; background: transparent; padding: 5px 10px; border-radius: 6px;
+      font-size: 12px; cursor: pointer; color: #475569; font-weight: 500;
+    }
+    .seg button.active { background: #2563eb; color: #fff; }
+    .btn {
+      border: 1px solid #cbd5e1; background: #fff; color: #1e293b; padding: 6px 12px;
+      border-radius: 8px; font-size: 12px; cursor: pointer; font-weight: 500;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; }
+    .btn-primary:hover { background: #1d4ed8; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 960px) { .layout { grid-template-columns: 5fr 7fr; } }
+    .col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .card {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card-title { font-size: 14px; font-weight: 700; margin: 0 0 10px; color: #0f172a; display: flex; justify-content: space-between; align-items: center; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    label { display: block; font-size: 12px; color: #475569; }
+    input, select {
+      width: 100%; margin-top: 4px; padding: 6px 8px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 13px; color: #0f172a; background: #fff; font-variant-numeric: tabular-nums;
+    }
+    input:focus, select:focus { outline: 2px solid #93c5fd; border-color: #2563eb; }
+    .assay-box {
+      margin-top: 8px; padding: 7px 10px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 8px; font-size: 12px; color: #475569; font-variant-numeric: tabular-nums;
+    }
+    .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    @media (min-width: 640px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+    .kpi {
+      background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi.highlight { border-color: #3b82f6; background: #eff6ff; }
+    .kpi-label { font-size: 12px; color: #64748b; }
+    .kpi-val { font-size: 18px; font-weight: 700; margin-top: 2px; color: #0f172a; }
+    .kpi.highlight .kpi-val { color: #1d4ed8; }
+    .kpi-sub { font-size: 11px; color: #64748b; margin-top: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #f1f5f9; text-align: left; }
+    th { color: #64748b; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+    td.num, th.num { text-align: right; font-weight: 600; }
+    td.note { color: #64748b; }
+    .density-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .d-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px; font-size: 12px; }
+    .d-box.warn { border-color: #f59e0b; background: #fffbeb; }
+    .d-val { font-weight: 700; font-size: 14px; margin: 2px 0; color: #15803d; }
+    .d-box.warn .d-val { color: #b45309; }
+    .badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; font-weight: 600; }
+    .badge.ok { background: #dcfce7; color: #166534; }
+    .badge.warn { background: #fef3c7; color: #92400e; }
+    .hidden { display: none; }
+    .steps-btn {
+      width: 100%; border: none; background: transparent; padding: 0; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 700; color: #0f172a;
+    }
+    .steps-body { margin-top: 10px; padding-top: 10px; border-top: 1px solid #e2e8f0; font-size: 12px; color: #334155; font-variant-numeric: tabular-nums; }
+    .steps-body p { margin: 6px 0; }
+    .hint { font-size: 12px; color: #64748b; margin: 8px 0 0; }
+    code { background: #f1f5f9; padding: 1px 4px; border-radius: 4px; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>磷酸锂酸解 &amp; 碳酸锂反沉配液计算器</h1>
+        <p class="subtitle">离线可用 · 湿品折算、85% 磷酸用量、一步/定容加水量、浓溶液密度校验与反沉碳酸锂配浆</p>
+      </div>
+      <div class="toolbar">
+        <div class="seg">
+          <button id="unitG" type="button" class="active">克 (g / mL)</button>
+          <button id="unitKg" type="button">千克 (kg / L)</button>
+        </div>
+        <button id="resetBtn" type="button" class="btn">恢复默认(100g)</button>
+        <button id="copyBtn" type="button" class="btn btn-primary">复制配料单</button>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="col">
+        <section class="card">
+          <h2 class="card-title">1. 湿品磷酸锂原料参数</h2>
+          <div class="grid-2">
+            <label>湿品投料量 (<span class="u-mass">g</span>)
+              <input id="mWet" type="number" step="any" min="0" value="100" />
+            </label>
+            <label>湿品含水率 (%)
+              <input id="moisture" type="number" step="any" min="0" max="99" value="40" />
+            </label>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#475569;">
+              <span>锂含量输入口径</span>
+              <select id="liMode" style="width:auto;margin:0;padding:3px 8px;font-size:12px;">
+                <option value="li_dry" selected>干基 Li (%)</option>
+                <option value="li2o_wet">湿基 Li₂O (%)</option>
+                <option value="li2o_dry">干基 Li₂O (%)</option>
+              </select>
+            </div>
+            <input id="liVal" type="number" step="any" min="0" max="100" value="17.55" />
+            <div id="assaySummary" class="assay-box"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">2. 酸解工艺参数</h2>
+          <div class="grid-3">
+            <label>磷酸浓度(%)
+              <input id="acidConc" type="number" step="any" min="1" max="100" value="85" />
+            </label>
+            <label>磷酸密度
+              <input id="acidDensity" type="number" step="0.001" min="1" max="2" value="1.685" />
+            </label>
+            <label>磷酸过量(%)
+              <input id="acidExcess" type="number" step="any" min="0" max="100" value="10" />
+            </label>
+          </div>
+          <div class="grid-3" style="margin-top:8px;">
+            <label>下限 (g/L)
+              <input id="cMin" type="number" step="any" min="1" value="85" />
+            </label>
+            <label>目标值 (g/L)
+              <input id="cTarget" type="number" step="any" min="1" value="87.5" />
+            </label>
+            <label>上限 (g/L)
+              <input id="cMax" type="number" step="any" min="1" value="90" />
+            </label>
+          </div>
+          <div class="grid-2" style="margin-top:8px;">
+            <label>加水方式
+              <select id="waterMode">
+                <option value="one_step" selected>一步加完水 (质量法)</option>
+                <option value="two_step">先打浆 + 后定容</option>
+              </select>
+            </label>
+            <label>酸解液参考密度
+              <input id="solDensity" type="number" step="0.01" min="1" max="2" value="1.41" />
+            </label>
+          </div>
+          <div id="slurryRatioWrap" class="hidden" style="margin-top:8px;">
+            <label>打浆水倍率（相对湿品质量，流程图推荐 0.7~0.8）
+              <input id="slurryRatio" type="number" step="0.05" min="0" max="5" value="0.75" />
+            </label>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">3. 碳酸锂反沉参数</h2>
+          <div class="grid-3">
+            <label>碳酸锂纯度(%)
+              <input id="carbPurity" type="number" step="0.1" min="50" max="100" value="99.0" />
+            </label>
+            <label>配浆固:水 (1:X)
+              <input id="carbSlurry" type="number" step="0.1" min="0.5" max="10" value="2.0" />
+            </label>
+            <label>实耗修正(%)
+              <input id="carbFactor" type="number" step="1" min="50" max="120" value="100" />
+            </label>
+          </div>
+          <p class="hint">注：按流程图 <code>纯磷酸 × 1.131 ÷ 纯度</code> 计算全转化理论用量；实际反沉控终点 pH≈5.5 时，实耗常为理论值的 85%~100%。</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <div class="kpis">
+          <div class="kpi">
+            <div class="kpi-label">有效 Li₂O 总量</div>
+            <div id="kpiLi2O" class="kpi-val">—</div>
+            <div id="kpiLiMol" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi highlight">
+            <div class="kpi-label">磷酸加入量</div>
+            <div id="kpiAcidMass" class="kpi-val">—</div>
+            <div id="kpiAcidVol" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi highlight">
+            <div id="kpiWaterLabel" class="kpi-label">一步加纯水</div>
+            <div id="kpiWaterMass" class="kpi-val">—</div>
+            <div id="kpiWaterSub" class="kpi-sub">—</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-label">反沉碳酸锂</div>
+            <div id="kpiCarbMass" class="kpi-val">—</div>
+            <div id="kpiCarbWater" class="kpi-sub">—</div>
+          </div>
+        </div>
+
+        <section class="card">
+          <h2 class="card-title">
+            <span>一、酸解配液详细清单</span>
+            <span id="statusBadge" class="badge ok"></span>
+          </h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>项目</th>
+                  <th class="num">数值</th>
+                  <th>备注</th>
+                </tr>
+              </thead>
+              <tbody id="acidTableBody"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:10px;">
+            <div style="font-size:12px;color:#475569;font-weight:600;">浓溶液密度波动校验（按当前加水量反推实际浓度）：</div>
+            <div id="densityCheck" class="density-grid"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2 class="card-title">二、碳酸锂反沉配浆清单</h2>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>项目</th>
+                  <th class="num">数值</th>
+                  <th>计算说明</th>
+                </tr>
+              </thead>
+              <tbody id="carbTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <button id="toggleSteps" type="button" class="steps-btn">
+            <span>三、完整分步计算过程（点击展开 / 收起）</span>
+            <span id="stepsArrow" style="font-size:12px;color:#64748b;font-weight:500;">▼ 展开</span>
+          </button>
+          <div id="stepsBody" class="steps-body hidden"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const M_LI = 6.941;
+    const M_O = 15.999;
+    const M_P = 30.974;
+    const M_H = 1.008;
+    const M_C = 12.011;
+    const M_LI2O = 2 * M_LI + M_O;
+    const M_LI3PO4 = 3 * M_LI + M_P + 4 * M_O;
+    const M_H3PO4 = 3 * M_H + M_P + 4 * M_O;
+    const M_LI2CO3 = 2 * M_LI + M_C + 3 * M_O;
+    const FACTOR_LI_TO_LI2O = M_LI2O / (2 * M_LI);
+    const FACTOR_H3PO4_TO_LI2CO3 = (1.5 * M_LI2CO3) / M_H3PO4;
+
+    let unit = 'g';
+    const $ = id => document.getElementById(id);
+    const els = {
+      mWet: $('mWet'), moisture: $('moisture'), liMode: $('liMode'), liVal: $('liVal'),
+      acidConc: $('acidConc'), acidDensity: $('acidDensity'), acidExcess: $('acidExcess'),
+      cMin: $('cMin'), cTarget: $('cTarget'), cMax: $('cMax'),
+      waterMode: $('waterMode'), solDensity: $('solDensity'), slurryRatio: $('slurryRatio'),
+      slurryRatioWrap: $('slurryRatioWrap'), carbPurity: $('carbPurity'), carbSlurry: $('carbSlurry'),
+      carbFactor: $('carbFactor'), assaySummary: $('assaySummary'),
+      kpiLi2O: $('kpiLi2O'), kpiLiMol: $('kpiLiMol'),
+      kpiAcidMass: $('kpiAcidMass'), kpiAcidVol: $('kpiAcidVol'),
+      kpiWaterLabel: $('kpiWaterLabel'), kpiWaterMass: $('kpiWaterMass'), kpiWaterSub: $('kpiWaterSub'),
+      kpiCarbMass: $('kpiCarbMass'), kpiCarbWater: $('kpiCarbWater'),
+      acidTableBody: $('acidTableBody'), carbTableBody: $('carbTableBody'),
+      densityCheck: $('densityCheck'), statusBadge: $('statusBadge'),
+      stepsBody: $('stepsBody'), toggleSteps: $('toggleSteps'), stepsArrow: $('stepsArrow'),
+      unitG: $('unitG'), unitKg: $('unitKg'), resetBtn: $('resetBtn'), copyBtn: $('copyBtn')
+    };
+
+    const fmt = (v, d = 2) => (isFinite(v) ? Number(v).toFixed(d) : '—');
+    const uMass = () => (unit === 'g' ? 'g' : 'kg');
+    const uVol = () => (unit === 'g' ? 'mL' : 'L');
+    let lastCopyText = '';
+
+    function setUnit(next) {
+      if (unit === next) return;
+      const curM = parseFloat(els.mWet.value) || 0;
+      els.mWet.value = next === 'kg' ? +(curM / 1000).toFixed(4) : +(curM * 1000).toFixed(2);
+      unit = next;
+      document.querySelectorAll('.u-mass').forEach(el => el.textContent = uMass());
+      els.unitG.classList.toggle('active', unit === 'g');
+      els.unitKg.classList.toggle('active', unit === 'kg');
+      calc();
+    }
+
+    function calc() {
+      const mWet = Math.max(0, parseFloat(els.mWet.value) || 0);
+      const wH2O = Math.min(0.99, Math.max(0, (parseFloat(els.moisture.value) || 0) / 100));
+      const liMode = els.liMode.value;
+      const liRaw = Math.max(0, (parseFloat(els.liVal.value) || 0) / 100);
+      const acidConc = Math.min(1, Math.max(0.01, (parseFloat(els.acidConc.value) || 85) / 100));
+      const acidRho = Math.max(0.5, parseFloat(els.acidDensity.value) || 1.685);
+      const excess = Math.max(0, (parseFloat(els.acidExcess.value) || 0) / 100);
+      const cMin = Math.max(1, parseFloat(els.cMin.value) || 85);
+      const cTarget = Math.max(1, parseFloat(els.cTarget.value) || 87.5);
+      const cMax = Math.max(1, parseFloat(els.cMax.value) || 90);
+      const waterMode = els.waterMode.value;
+      const solRho = Math.max(0.8, parseFloat(els.solDensity.value) || 1.41);
+      const slurryRatio = Math.max(0, parseFloat(els.slurryRatio.value) || 0.75);
+      const carbPurity = Math.min(1, Math.max(0.1, (parseFloat(els.carbPurity.value) || 99) / 100));
+      const carbSlurry = Math.max(0, parseFloat(els.carbSlurry.value) || 2.0);
+      const carbFactor = Math.max(0.1, (parseFloat(els.carbFactor.value) || 100) / 100);
+
+      els.slurryRatioWrap.classList.toggle('hidden', waterMode !== 'two_step');
+
+      let wLiDry = 0, wLi2ODry = 0, wLi2OWet = 0;
+      const dryFrac = 1 - wH2O;
+      if (liMode === 'li_dry') {
+        wLiDry = liRaw; wLi2ODry = wLiDry * FACTOR_LI_TO_LI2O; wLi2OWet = wLi2ODry * dryFrac;
+      } else if (liMode === 'li2o_dry') {
+        wLi2ODry = liRaw; wLiDry = wLi2ODry / FACTOR_LI_TO_LI2O; wLi2OWet = wLi2ODry * dryFrac;
+      } else {
+        wLi2OWet = liRaw; wLi2ODry = dryFrac > 0 ? wLi2OWet / dryFrac : 0; wLiDry = wLi2ODry / FACTOR_LI_TO_LI2O;
+      }
+      els.assaySummary.innerHTML =
+        `干基 Li: <b>${fmt(wLiDry * 100, 2)}%</b> · 干基 Li₂O: <b>${fmt(wLi2ODry * 100, 2)}%</b> · 湿基 Li₂O: <b>${fmt(wLi2OWet * 100, 2)}%</b>`;
+
+      const scale = unit === 'g' ? 1 : 1000;
+      const mWetG = mWet * scale;
+      const mDryG = mWetG * dryFrac;
+      const mSampleWaterG = mWetG * wH2O;
+      const mLiG = mDryG * wLiDry;
+      const nLi = mLiG / M_LI;
+      const mLi2OG = (nLi / 2) * M_LI2O;
+      const nLi3PO4Eq = nLi / 3;
+      const mLi3PO4EqG = nLi3PO4Eq * M_LI3PO4;
+
+      const nAcidTheo = (nLi * 2) / 3;
+      const mAcidPureTheoG = nAcidTheo * M_H3PO4;
+      const mAcidSolTheoG = mAcidPureTheoG / acidConc;
+      const mAcidSolActG = mAcidSolTheoG * (1 + excess);
+      const mAcidPureActG = mAcidSolActG * acidConc;
+      const vAcidActML = mAcidSolActG / acidRho;
+      const mAcidWaterG = mAcidSolActG * (1 - acidConc);
+
+      const vTargetMinML = (mLi2OG / cMax) * 1000;
+      const vTargetMidML = (mLi2OG / cTarget) * 1000;
+      const vTargetMaxML = (mLi2OG / cMin) * 1000;
+
+      const mTotalTargetG = vTargetMidML * solRho;
+      const mWaterAddOneStepG = Math.max(0, mTotalTargetG - mWetG - mAcidSolActG);
+      const mWaterAddMinG = Math.max(0, vTargetMinML * solRho - mWetG - mAcidSolActG);
+      const mWaterAddMaxG = Math.max(0, vTargetMaxML * solRho - mWetG - mAcidSolActG);
+
+      const mSlurryWaterG = mWetG * slurryRatio;
+      const mTopUpWaterEstG = Math.max(0, mWaterAddOneStepG - mSlurryWaterG);
+      const actualTotalMassG = mWetG + mAcidSolActG + mWaterAddOneStepG;
+
+      const um = uMass(), uv = uVol();
+      els.kpiLi2O.textContent = `${fmt(mLi2OG / scale, 2)} ${um}`;
+      els.kpiLiMol.textContent = `Li: ${fmt(nLi, 4)} mol`;
+      els.kpiAcidMass.textContent = `${fmt(mAcidSolActG / scale, 2)} ${um}`;
+      els.kpiAcidVol.textContent = `约 ${fmt(vAcidActML / scale, 2)} ${uv} (纯酸 ${fmt(mAcidPureActG / scale, 2)} ${um})`;
+
+      if (waterMode === 'one_step') {
+        els.kpiWaterLabel.textContent = '一步加纯水';
+        els.kpiWaterMass.textContent = `${fmt(mWaterAddOneStepG / scale, 1)} ${uv}`;
+        els.kpiWaterSub.textContent = `安全范围 ${fmt(mWaterAddMinG / scale, 1)}~${fmt(mWaterAddMaxG / scale, 1)} ${uv}`;
+      } else {
+        els.kpiWaterLabel.textContent = '定容总体积';
+        els.kpiWaterMass.textContent = `${fmt(vTargetMidML / scale, 1)} ${uv}`;
+        els.kpiWaterSub.textContent = `先打浆 ${fmt(mSlurryWaterG / scale, 1)} ${uv}，再补约 ${fmt(mTopUpWaterEstG / scale, 1)} ${uv}`;
+      }
+
+      const mCarbTheoG = (mAcidPureActG * FACTOR_H3PO4_TO_LI2CO3) / carbPurity;
+      const mCarbActG = mCarbTheoG * carbFactor;
+      const mCarbWaterG = mCarbActG * carbSlurry;
+      const mCarbSlurryTotalG = mCarbActG + mCarbWaterG;
+      const mLi3PO4TotalYieldG = (nLi3PO4Eq + mAcidPureActG / M_H3PO4) * M_LI3PO4;
+
+      els.kpiCarbMass.textContent = `${fmt(mCarbActG / scale, 2)} ${um}`;
+      els.kpiCarbWater.textContent = `1:${fmt(carbSlurry, 1)} 打浆水 ${fmt(mCarbWaterG / scale, 1)} ${uv}`;
+
+      const acidRows = [
+        ['湿品中干基 / 自带水', `${fmt(mDryG / scale, 2)} / ${fmt(mSampleWaterG / scale, 2)} ${um}`, `含水 ${fmt(wH2O * 100, 1)}%`],
+        ['有效 Li₃PO₄ 折算量', `${fmt(mLi3PO4EqG / scale, 2)} ${um}`, 'Li₂O × 2.583'],
+        [`理论 ${fmt(acidConc * 100, 0)}% 磷酸`, `${fmt(mAcidSolTheoG / scale, 2)} ${um}`, `纯酸 ${fmt(mAcidPureTheoG / scale, 2)} ${um}`],
+        [`实际 ${fmt(acidConc * 100, 0)}% 磷酸（+${fmt(excess * 100, 0)}%）`, `${fmt(mAcidSolActG / scale, 2)} ${um} (${fmt(vAcidActML / scale, 2)} ${uv})`, `带入水 ${fmt(mAcidWaterG / scale, 2)} ${um}`],
+        ['目标定容总体积范围', `${fmt(vTargetMinML / scale, 1)} ~ ${fmt(vTargetMaxML / scale, 1)} ${uv}`, `中心值 ${fmt(vTargetMidML / scale, 1)} ${uv} (${cTarget} g/L)`],
+        waterMode === 'one_step'
+          ? ['一步加水量（推荐）', `${fmt(mWaterAddOneStepG / scale, 1)} ${um} (${uv})`, `总投料质量 ${fmt(actualTotalMassG / scale, 1)} ${um}`]
+          : ['打浆水 / 预计定容补水', `${fmt(mSlurryWaterG / scale, 1)} / ~${fmt(mTopUpWaterEstG / scale, 1)} ${uv}`, `总补水约 ${fmt(mWaterAddOneStepG / scale, 1)} ${uv}`]
+      ];
+      els.acidTableBody.innerHTML = acidRows.map(r =>
+        `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="note">${r[2]}</td></tr>`
+      ).join('');
+
+      const rhos = [
+        { label: '密度偏低', r: Math.max(1.05, +(solRho - 0.03).toFixed(2)) },
+        { label: '参考中值', r: solRho },
+        { label: '密度偏高', r: +(solRho + 0.02).toFixed(2) }
+      ];
+      let allInRange = true;
+      els.densityCheck.innerHTML = rhos.map(item => {
+        const vML = actualTotalMassG / item.r;
+        const cGL = vML > 0 ? (mLi2OG / vML) * 1000 : 0;
+        const ok = cGL >= cMin && cGL <= cMax;
+        if (!ok) allInRange = false;
+        return `
+          <div class="d-box ${ok ? '' : 'warn'}">
+            <div style="color:#64748b;">${item.label} (${fmt(item.r, 2)})</div>
+            <div class="d-val">${fmt(cGL, 1)} g/L</div>
+            <div style="color:#64748b;">约 ${fmt(vML / scale, 1)} ${uv}</div>
+          </div>`;
+      }).join('');
+
+      const vSoluteEstML = nLi * 37.5 + ((mAcidPureActG - mAcidPureTheoG) / M_H3PO4) * 48.7;
+      if (waterMode === 'two_step') {
+        const over = mSlurryWaterG + mSampleWaterG + mAcidWaterG + vSoluteEstML > vTargetMaxML;
+        els.statusBadge.textContent = over ? '⚠️ 打浆水过大，将超定容体积' : `✅ 定容至 ${fmt(vTargetMidML / scale, 1)} ${uv}`;
+        els.statusBadge.className = 'badge ' + (over ? 'warn' : 'ok');
+      } else {
+        els.statusBadge.textContent = allInRange ? `✅ 稳落在 ${cMin}~${cMax} g/L` : '⚠️ 部分密度超出区间';
+        els.statusBadge.className = 'badge ' + (allInRange ? 'ok' : 'warn');
+      }
+
+      const carbRows = [
+        ['折合纯磷酸 (100% H₃PO₄)', `${fmt(mAcidPureActG / scale, 2)} ${um}`, `${fmt(mAcidSolActG / scale, 2)} × ${fmt(acidConc * 100, 0)}%`],
+        ['理论碳酸锂需求 (100% 转化)', `${fmt(mCarbTheoG / scale, 2)} ${um}`, `纯酸 × 1.131 ÷ ${fmt(carbPurity * 100, 1)}%`],
+        [`实际称取碳酸锂 (按 ${fmt(carbFactor * 100, 0)}%)`, `${fmt(mCarbActG / scale, 2)} ${um}`, '配浆建议先备足理论量，按终点 pH≈5.5 滴加'],
+        [`配浆用纯水 (1:${fmt(carbSlurry, 1)})`, `${fmt(mCarbWaterG / scale, 1)} ${uv}`, `浆料总重 ${fmt(mCarbSlurryTotalG / scale, 1)} ${um}`],
+        ['理论磷酸锂产品生成量 (100% 收率)', `${fmt(mLi3PO4TotalYieldG / scale, 2)} ${um}`, '原料磷 + 磷酸磷全沉淀上限']
+      ];
+      els.carbTableBody.innerHTML = carbRows.map(r =>
+        `<tr><td>${r[0]}</td><td class="num">${r[1]}</td><td class="note">${r[2]}</td></tr>`
+      ).join('');
+
+      els.stepsBody.innerHTML = `
+        <p><b>1. 湿品折算：</b>干基质量 = ${fmt(mWet, 2)} × (1 − ${fmt(wH2O * 100, 1)}%) = <b>${fmt(mDryG / scale, 2)} ${um}</b>，自带水 = <b>${fmt(mSampleWaterG / scale, 2)} ${um}</b>；含 Li = <b>${fmt(mLiG / scale, 3)} ${um}</b>（${fmt(nLi, 4)} mol），折合 Li₂O = <b>${fmt(mLi2OG / scale, 2)} ${um}</b>（湿基 ${fmt(wLi2OWet * 100, 2)}%）。</p>
+        <p><b>2. 磷酸计算：</b>由 Li₃PO₄ + 2H₃PO₄ → 3LiH₂PO₄，理论纯酸 = ${fmt(nLi, 4)} × 2/3 × 97.994 = <b>${fmt(mAcidPureTheoG / scale, 2)} ${um}</b>；折算 ${fmt(acidConc * 100, 0)}% 磷酸并过量 ${fmt(excess * 100, 0)}%：${fmt(mAcidPureTheoG / scale, 2)} ÷ ${fmt(acidConc, 2)} × ${fmt(1 + excess, 2)} = <b>${fmt(mAcidSolActG / scale, 2)} ${um}</b>（约 ${fmt(vAcidActML / scale, 2)} ${uv}）。</p>
+        <p><b>3. 加水与定容：</b>目标中值 ${cTarget} g/L 对应溶液体积 = ${fmt(mLi2OG / scale, 2)} ÷ ${cTarget} × 1000 = <b>${fmt(vTargetMidML / scale, 1)} ${uv}</b>（区间 ${fmt(vTargetMinML / scale, 1)}~${fmt(vTargetMaxML / scale, 1)} ${uv}）。按浓溶液参考密度 ${fmt(solRho, 2)} 计，成品总重 ≈ ${fmt(mTotalTargetG / scale, 1)} ${um}，扣除湿品 ${fmt(mWet, 2)} ${um} 与磷酸 ${fmt(mAcidSolActG / scale, 2)} ${um}，需加纯水 = <b>${fmt(mWaterAddOneStepG / scale, 1)} ${uv}</b>。</p>
+        <p><b>4. 碳酸锂反沉：</b>全转化消耗纯酸按 1.5 mol Li₂CO₃ / mol H₃PO₄（质量比 1.131）计算：${fmt(mAcidPureActG / scale, 2)} × 1.131 ÷ ${fmt(carbPurity, 3)} × ${fmt(carbFactor, 2)} = <b>${fmt(mCarbActG / scale, 2)} ${um}</b>，按 1:${fmt(carbSlurry, 1)} 加水 <b>${fmt(mCarbWaterG / scale, 1)} ${uv}</b> 配浆，反沉终点控制 pH ≈ 5.5。</p>
+      `;
+
+      lastCopyText = [
+        '【磷酸锂酸解 & 反沉配料单】',
+        `1. 原料：湿品 ${fmt(mWet, 2)} ${um}（含水 ${fmt(wH2O * 100, 1)}%，湿基 Li₂O ${fmt(wLi2OWet * 100, 2)}%，有效 Li₂O ${fmt(mLi2OG / scale, 2)} ${um}）`,
+        `2. 酸解用酸：${fmt(acidConc * 100, 0)}% 磷酸（过量 ${fmt(excess * 100, 0)}%）= ${fmt(mAcidSolActG / scale, 2)} ${um}（约 ${fmt(vAcidActML / scale, 2)} ${uv}）`,
+        waterMode === 'one_step'
+          ? `3. 一步加水：${fmt(mWaterAddOneStepG / scale, 1)} ${uv}（参考密度 ${fmt(solRho, 2)}，预计成品 ${fmt(vTargetMidML / scale, 1)} ${uv}，Li₂O 目标 ${cMin}~${cMax} g/L）`
+          : `3. 两步加水：先加 ${fmt(mSlurryWaterG / scale, 1)} ${uv} 打浆，酸解后定容至 ${fmt(vTargetMidML / scale, 1)} ${uv}（预计补水 ~${fmt(mTopUpWaterEstG / scale, 1)} ${uv}）`,
+        `4. 碳酸锂反沉：碳酸锂 ${fmt(mCarbActG / scale, 2)} ${um}（纯度 ${fmt(carbPurity * 100, 1)}%），按 1:${fmt(carbSlurry, 1)} 加水 ${fmt(mCarbWaterG / scale, 1)} ${uv} 配浆（终点 pH≈5.5 滴加控制）`
+      ].join('\n');
+    }
+
+    document.querySelectorAll('input, select').forEach(el => {
+      el.addEventListener('input', calc);
+      el.addEventListener('change', calc);
+    });
+    els.unitG.addEventListener('click', () => setUnit('g'));
+    els.unitKg.addEventListener('click', () => setUnit('kg'));
+    els.toggleSteps.addEventListener('click', () => {
+      const hidden = els.stepsBody.classList.toggle('hidden');
+      els.stepsArrow.textContent = hidden ? '▼ 展开' : '▲ 收起';
+    });
+    els.resetBtn.addEventListener('click', () => {
+      unit = 'g';
+      document.querySelectorAll('.u-mass').forEach(el => el.textContent = 'g');
+      els.unitG.classList.add('active');
+      els.unitKg.classList.remove('active');
+      els.mWet.value = 100; els.moisture.value = 40; els.liMode.value = 'li_dry'; els.liVal.value = 17.55;
+      els.acidConc.value = 85; els.acidDensity.value = 1.685; els.acidExcess.value = 10;
+      els.cMin.value = 85; els.cTarget.value = 87.5; els.cMax.value = 90;
+      els.waterMode.value = 'one_step'; els.solDensity.value = 1.41; els.slurryRatio.value = 0.75;
+      els.carbPurity.value = 99.0; els.carbSlurry.value = 2.0; els.carbFactor.value = 100;
+      calc();
+    });
+    els.copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(lastCopyText);
+        els.copyBtn.textContent = '已复制 ✓';
+        setTimeout(() => { els.copyBtn.textContent = '复制配料单'; }, 1500);
+      } catch {
+        els.copyBtn.textContent = '请手动复制';
+        setTimeout(() => { els.copyBtn.textContent = '复制配料单'; }, 1500);
+      }
+    });
+
+    calc();
+  </script>
+</body>
+</html>
